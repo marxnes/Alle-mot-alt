@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alle mot Alt</title>
+<meta name="claude:search" content="Alle mot Alt, laget av Martin: et fargerikt pakkeåpningsspill med lyd for mobil. Åpne pakker med fem kort fra fem kategorier og ti sjeldenhetsnivåer, og fyll samlingen.">
+<style>
+:root{--bg:#f3eaff;--ink:#22104a;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#180b33;--ink:#f6f0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#180b33;--ink:#f6f0ff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px system-ui,sans-serif;text-align:center}
+main{max-width:420px;margin:auto;padding:16px}
+h1{margin:4px 0 14px;font-size:2rem}
+#pakke{width:200px;height:260px;border:6px solid #fff;border-radius:18px;background:conic-gradient(#ff3d81,#ffb800,#2ed573,#1e90ff,#a55eea,#ff3d81);font:900 2rem system-ui;color:#fff;text-shadow:0 2px 8px #000;cursor:pointer}
+.rist{animation:r .15s 5}
+@keyframes r{25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.05)}}
+#kort{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.k{border-radius:14px;padding:10px 6px;color:#fff;text-shadow:0 1px 3px #000;border:4px solid #fff8;animation:inn .4s backwards}
+.k:last-child:nth-child(odd){grid-column:1/-1}
+.k b{display:block;font-size:2.6rem}
+.k small{display:block}
+@keyframes inn{from{transform:rotateY(90deg) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.sprekk{animation:s .5s forwards}
+@keyframes s{60%{transform:scale(1.3) rotate(8deg);filter:brightness(2)}to{transform:scale(2.2);opacity:0}}
+.kon{position:fixed;top:-40px;font-size:28px;animation:f 2s ease-in forwards;pointer-events:none}
+@keyframes f{to{transform:translateY(110vh) rotate(540deg)}}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button,.opp{flex:1;font:inherit;padding:10px;border:0;border-radius:10px;background:var(--ink);color:var(--bg)}
+.opp{width:100%;margin:5px 0}
+button:disabled{opacity:.45}
+.k i{display:block;font-style:normal;font-size:.85rem}
+.komb{border:5px solid #ffe066;box-shadow:0 0 18px #ffd000}
+.k{box-shadow:inset 0 0 0 2px #0006,inset 0 30px 40px #fff3,0 6px 12px #0006}
+.art{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;border:2px solid #fffb;margin:4px 0}
+.velg{cursor:pointer}
+.bred{grid-column:1/-1}
+#hjul{width:220px;height:220px;margin:auto;border-radius:50%;border:6px solid #fff;background:conic-gradient(#e0245e 0 60deg,#1c7ed6 0 120deg,#2f9e44 0 180deg,#7048e8 0 240deg,#e8590c 0 300deg,#d99a00 0);position:relative;transition:transform 3s cubic-bezier(.15,.7,.2,1)}
+#hjul span{position:absolute;inset:0;color:#fff;font-size:1.6rem;text-shadow:0 1px 3px #000;padding-top:18px}
+.k.hvit{color:#111;text-shadow:none}
+#pakke{position:relative;width:200px;height:130px;margin-top:50px;border:0;border-radius:6px 6px 18px 18px;background:linear-gradient(#b7793f,#7a4a22);font-size:1.3rem}
+#pakke::before{content:'';position:absolute;left:-10px;right:-10px;top:-32px;height:36px;border-radius:10px;background:linear-gradient(#e0a45f,#a86b33);box-shadow:0 4px 6px #0005}
+#pakke.sprekk{animation:none}
+#pakke.sprekk::before{animation:lokk .5s forwards}
+@keyframes lokk{to{transform:translate(60px,-80px) rotate(35deg);opacity:0}}
+.opplevd{position:relative;overflow:hidden;opacity:.9;box-shadow:0 0 16px #fff}
+.opplevd::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff9 50%,transparent 65%);background-size:300% 100%;animation:glans 2.5s linear infinite;pointer-events:none}
+@keyframes glans{from{background-position:100% 0}to{background-position:-50% 0}}
+input[type=range]{width:100%}
+main{padding-bottom:90px}
+.skadet{filter:grayscale(1);opacity:.55}
+h1{font-size:1.4rem;margin:0 0 6px}
+main{padding:10px}
+p{margin:6px 0}
+nav{gap:4px;margin-bottom:6px}
+nav button{font-size:.75rem;padding:8px 0}
+#pakke{width:120px;height:74px;margin-top:30px;font-size:.85rem;border:3px solid #ffd45e;border-radius:6px 6px 14px 14px;background:linear-gradient(90deg,transparent 44%,#ffd45e 44% 56%,transparent 56%),linear-gradient(#7c3aed,#3b0f78);box-shadow:0 0 20px #a855f7aa}
+#pakke::before{left:-9px;right:-9px;top:-24px;height:22px;border:3px solid #ffd45e;border-radius:8px;background:linear-gradient(90deg,transparent 44%,#ffd45e 44% 56%,transparent 56%),#8b5cf6}
+#pakke.liten{width:110px;height:36px;margin-top:22px}
+#kort{gap:8px;margin:8px 0}
+.k{display:flex;flex-direction:column;padding:6px;border-width:3px;font-size:.75rem}
+.k:last-child:nth-child(odd){grid-column:auto}
+.k strong{font-size:.85rem}
+.k b{font-size:2.4rem;height:66px;line-height:66px;margin:3px 0;border-radius:8px;border:2px solid #fffb;background:radial-gradient(#fff8,#0003)}
+.art{height:66px;aspect-ratio:auto;margin:3px 0}
+.k .bar{height:5px;border-radius:3px;background:#0006;margin:3px 0}
+.bar u{display:block;height:100%;background:linear-gradient(90deg,#fff,#ffe066)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.k .st i{font-size:.72rem;background:#0005;color:#fff;border-radius:4px;padding:2px}
+.k.bred{width:60%;justify-self:center}
+.k[style*='184, 134, 11']{background:linear-gradient(135deg,#8a6508,#ffe27a,#b8860b)!important;box-shadow:0 0 16px #ffd700}
+.k.bunad{color:#fff;border:5px double #c9ad6a;text-shadow:0 1px 3px #000;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 30C5 5 35 5 30 20S10 25 18 18M55 30C55 55 25 55 30 40S50 35 42 42' stroke='%23d8bd7a'/%3E%3Cpath d='M38 8q14 2 14 16M22 52Q8 50 8 36' stroke='%237a9e8b'/%3E%3Cg fill='%23e6ddd0'%3E%3Ccircle cx='48' cy='12' r='4'/%3E%3Ccircle cx='12' cy='48' r='4'/%3E%3C/g%3E%3C/svg%3E") #5e2a33!important}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}
+body{background:var(--bg)}
+#land{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.45;pointer-events:none}
+#land .d{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-18px)}}
+.xp{height:10px;background:#0008;border-radius:5px;margin-top:4px;overflow:hidden}
+.xp u{display:block;height:100%;background:#4ade80;transition:width 1s}
+.lv{align-self:flex-end;background:#111;color:#ffd700;border-radius:10px;padding:1px 8px;font-size:.7rem}
+.k.gud{color:#ffe9a8;border:4px solid #ffd700;border-radius:60px 60px 12px 12px;padding-top:16px;background:repeating-conic-gradient(from 0deg at 50% 30%,#ffd70033 0 8deg,transparent 8deg 20deg),linear-gradient(#4c1d95,#0b0626)!important;box-shadow:0 0 22px #c084fc}
+.fliser{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.fliser .opp{margin:0;font-size:.72rem;padding:8px 2px}
+.flis{border:0;border-radius:8px;padding:5px 2px;font:600 .68rem system-ui;color:#fff;overflow-wrap:anywhere}
+.flis b,.flis small{display:block}.flis b{font-size:1.5rem}
+.flis.mangler{background:#8884;color:var(--ink);filter:grayscale(1);opacity:.45}
+.flis.gud{background:linear-gradient(#4c1d95,#0b0626);border:2px solid #ffd700}
+.k{position:relative;border:4px solid #fff8;padding-top:20px}
+.k.bunad,.k.gud{border-width:4px}
+.lv{position:absolute;top:2px;right:2px;z-index:1}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tre .k{min-width:0;padding-left:3px;padding-right:3px;overflow-wrap:anywhere;font-size:.65rem}
+.tre .k .st{grid-template-columns:1fr}
+.k.komb:not(.bunad){color:#1d1703;text-shadow:0 1px 0 #fff9;border-color:#fff3b0;background:repeating-linear-gradient(60deg,#fff3 0 2px,transparent 2px 14px),linear-gradient(135deg,#e8edf2,#f6d365 35%,#cfd6de 65%,#e9b949)!important}
+.flis.komb{background:linear-gradient(135deg,#e8edf2,#f6d365,#cfd6de)!important;color:#1d1703}
+#hjul{background:conic-gradient(#e0245e 0 51.43deg,#1c7ed6 0 102.86deg,#2f9e44 0 154.29deg,#7048e8 0 205.71deg,#e8590c 0 257.14deg,#d99a00 0 308.57deg,#0c8599 0)!important}
+.eske,.valg{position:relative}
+#pakke{display:none}
+#esker[hidden]{display:none}
+#esker{display:flex;gap:10px;margin:14px 0}
+#esker .valg{flex:1;margin:0;background:none;border:0;color:var(--ink);font:800 .95rem system-ui}
+#esker .valg span{display:block}
+.eske{width:80px;height:56px;margin:36px auto 8px;border:3px solid #fff;border-radius:6px 6px 14px 14px;--a:#8b5cf6;--b:#4c1d95;background:linear-gradient(90deg,transparent 42%,#ffd45e 42% 58%,transparent 58%),linear-gradient(var(--a),var(--b));box-shadow:0 8px 14px #0007,0 0 16px var(--a);animation:sveve 2s ease-in-out infinite alternate}
+.eske::before{content:'';position:absolute;left:-8px;right:-8px;top:-22px;height:19px;border:3px solid #fff;border-radius:7px;background:linear-gradient(90deg,transparent 43%,#ffd45e 43% 57%,transparent 57%),var(--a)}
+.eske.e1{--a:#cbd5e1;--b:#64748b}.eske.e2{--a:#fbbf24;--b:#b45309}
+@keyframes sveve{to{transform:translateY(-6px)}}
+.eske.rist{animation:r .15s infinite}
+.eske.sprekk{animation:none}
+.eske.sprekk::before{animation:lokk .5s forwards}
+.k.skjult{background:repeating-linear-gradient(45deg,#4c1d95 0 10px,#6d28d9 10px 20px)!important;border-color:#ffd45e!important;box-shadow:0 6px 14px #0008!important}
+.k.skjult>*{visibility:hidden}
+.k.wow{animation:wow 1s ease-in-out 3 alternate}
+@keyframes wow{to{box-shadow:0 0 35px 10px #ffe066}}
+.ropet{font-style:normal;font-weight:900;font-size:1rem;background:#111;color:#ffe066;border-radius:8px}
+.kat{font-size:.9rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #fff6;margin-bottom:3px}
+.kat small{display:inline;font-size:.6rem;font-weight:600;text-transform:none}
+.sjanse table{width:100%;border-collapse:collapse;font-size:.75rem;background:#0008;color:#f3ead6}
+.sjanse td,.sjanse th{border:1px solid #8d7a4e66;padding:3px}
+.sjanse h3{margin:10px 0 4px;font-size:.95rem}
+</style>
+</head>
+<body>
+<svg id="land" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="800" style="fill:hsl(calc(var(--h,265) + -40) var(--m,40%) 35%)"/><circle cx="270" cy="200" r="150" style="fill:hsl(calc(var(--h,265) + 0) var(--m,40%) 65%)"/><circle cx="270" cy="200" r="120" style="fill:hsl(calc(var(--h,265) + 35) var(--m,40%) 58%)"/><circle cx="270" cy="200" r="92" style="fill:hsl(calc(var(--h,265) + 70) var(--m,40%) 51%)"/><circle cx="270" cy="200" r="66" style="fill:hsl(calc(var(--h,265) + 105) var(--m,40%) 44%)"/><circle cx="270" cy="200" r="40" style="fill:hsl(calc(var(--h,265) + 140) var(--m,40%) 37%)"/><path class="d" style="animation-delay:-0s;fill:hsl(calc(var(--h,265) + 40) var(--m,40%) 52%)" d="M-30 360C60 270 130 400 220 330S360 290 430 360V800H-30Z"/><path class="d" style="animation-delay:-4s;fill:hsl(calc(var(--h,265) + 90) var(--m,40%) 40%)" d="M-30 470C60 380 130 510 220 440S360 400 430 470V800H-30Z"/><path class="d" style="animation-delay:-8s;fill:hsl(calc(var(--h,265) + 150) var(--m,40%) 32%)" d="M-30 580C60 490 130 620 220 550S360 510 430 580V800H-30Z"/><path class="d" style="animation-delay:-2s;fill:hsl(calc(var(--h,265) + 200) var(--m,40%) 24%)" d="M-30 690C60 600 130 730 220 660S360 620 430 690V800H-30Z"/><path d="M190 800C260 700 130 640 205 560S215 450 265 350" fill="none" stroke="#fff6" stroke-width="12" stroke-linecap="round"/></svg>
+<main>
+<h1>Alle mot Alt<small style="display:block;font-size:.8rem">Laget av Martin</small></h1>
+<nav><button data-v="aapne">Åpne</button><button data-v="samling">Samling</button><button data-v="kombiner">Kombiner</button><button data-v="arena">Arena</button><button data-v="hjul">Hjul</button><button data-v="dj">Beat</button><button data-v="farge">Farge</button><button data-v="bytte">Bytte</button><button data-v="alle">Alle kort</button><button data-v="opp">Oppdrag</button><button data-v="sjanse">Sjanser</button><button data-v="styrke">Styrker</button><button data-v="shop">Butikk</button><button data-v="kunnskap">Quiz</button></nav>
+<p id="mynter"></p>
+<p id="stam"></p>
+<div id="esker"></div>
+<button id="pakke">Åpne esken</button>
+<div id="kort" aria-live="polite"></div>
+<p id="info"></p>
+</main>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=EB+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.k{font-family:'EB Garamond',Georgia,serif;border-radius:12px!important;border-style:ridge!important;border-width:5px!important;padding:5px!important;padding-top:20px!important;text-shadow:none}
+.k:not(.gud):not(.komb):not(.royk){background-image:linear-gradient(160deg,#fff6 0,transparent 22%,#0007 55%,#000c)!important;border-color:#8d7a4e;color:#f3ead6}
+.k .kat{font-family:Cinzel,Georgia,serif;font-size:.7rem;background:#0b0a08cc;color:#e8d8a8;border:1px solid #a8925a;border-radius:3px;padding:2px}
+.k strong{font-family:Cinzel,Georgia,serif;display:block;font-size:.82rem;line-height:1.15;background:linear-gradient(#f4ead0,#cdbb8c);color:#1c160a;border:1px solid #5c4a22;border-radius:3px;padding:3px 2px;box-shadow:inset 0 1px 0 #fff,0 2px 4px #0009}
+.k>b,.k .art{height:84px!important;line-height:84px;border:2px solid #b9a15f!important;outline:2px solid #15110a;border-radius:2px!important;margin:5px 2px}
+.k>b{position:relative;font-size:2.8rem;text-shadow:none;background:radial-gradient(ellipse at 50% 25%,#f7d99488,transparent 55%),linear-gradient(175deg,#243250 0,#6b4f5c 55%,#1d1712 56%,#0c0906)!important;box-shadow:inset 0 0 22px #000!important;filter:sepia(.55) saturate(1.25) contrast(1.15)}
+.k .art{filter:sepia(.35) saturate(1.2) contrast(1.2)!important;box-shadow:inset 0 0 20px #000!important}
+.k>small{font-style:italic;font-size:.75rem}
+.k .bar{height:3px}
+.k .st{background:linear-gradient(#efe4c6,#d3c296);border:1px solid #5c4a22;border-radius:3px;padding:3px}
+.k .st i{font-style:normal;font-weight:700;background:none!important;color:#1c160a!important;box-shadow:none!important}
+.k.gud,.k.royk{border-radius:48px 48px 10px 10px!important}
+.k.komb:not(.bunad){color:#1d1703}
+.k.skjult{background-image:radial-gradient(circle,#c9ad6a 0 14%,#15110a 15% 20%,#c9ad6a 21% 23%,transparent 24%),repeating-linear-gradient(45deg,#1b1530 0 9px,#241c40 9px 18px)!important}
+.flis{font-family:Cinzel,Georgia,serif;border:2px ridge #8d7a4e;border-radius:5px;background-image:linear-gradient(160deg,#fff4,transparent 30%,#0008)}
+.tre .k strong{font-size:.62rem}
+</style>
+
+<style>
+.hp{position:relative;height:14px;background:#400;border-radius:7px;overflow:hidden;margin-bottom:3px}.hp u{display:block;height:100%;background:#22c55e;transition:width .4s}.hp span{position:absolute;inset:0;font-size:.65rem;color:#fff;text-shadow:0 0 3px #000}
+.dmg{position:absolute;left:0;right:0;top:40%;font-size:2rem;font-weight:900;color:#ff3030;text-shadow:0 0 4px #fff;animation:opp2 1s forwards}@keyframes opp2{to{transform:translateY(-40px);opacity:0}}
+.k.royk{color:#fff;border-color:#c1121f!important;background:linear-gradient(#3a0508,#050505)!important;box-shadow:0 0 20px #c1121f;overflow:hidden}
+.k.royk::before,.k.sol::before{content:'';position:absolute;inset:-30%;pointer-events:none}
+.k.royk::before{background:radial-gradient(circle at 35% 75%,#bbb5 0,transparent 22%),radial-gradient(circle at 70% 85%,#9995 0,transparent 20%);animation:royk 4s ease-in-out infinite}@keyframes royk{from{transform:translateY(12%);opacity:0}50%{opacity:1}to{transform:translateY(-18%);opacity:0}}
+.k.sol::before{background:repeating-conic-gradient(#ffd7001c 0 8deg,transparent 8deg 20deg);animation:sol 30s linear infinite}@keyframes sol{to{transform:rotate(360deg)}}
+.k.sol{overflow:hidden}
+#esker{display:flex;gap:4px}#esker button{margin:0;font-size:.75rem}
+</style>
+<style>
+.k{box-shadow:inset 0 2px 1px #fffc,inset 0 -10px 18px #0007,inset 0 40px 30px -20px #fff8,0 2px 2px #0008,0 10px 18px #0006}
+.k b{background:radial-gradient(circle at 30% 20%,#fff 0,#fff6 18%,#0002 55%,#0007);box-shadow:inset 0 3px 10px #0008,0 1px 0 #fff9;text-shadow:0 8px 6px #0009}
+.art{box-shadow:inset 0 0 10px #000,0 3px 8px #0008;filter:saturate(1.15) contrast(1.08) drop-shadow(0 3px 3px #0006)}
+.k .st i{box-shadow:inset 0 1px 0 #fff5,0 1px 2px #0006}
+</style>
+<style>
+nav{grid-template-columns:repeat(6,1fr)}
+nav button{grid-column:span 2;order:2;padding:6px 0;opacity:.85}
+nav button[data-v=aapne],nav button[data-v=hjul],nav button[data-v=arena]{order:1;padding:16px 0;font-size:.95rem;font-weight:900;opacity:1;color:#2a1600;border:3px solid #fff;background:repeating-linear-gradient(45deg,#ffffff40 0 8px,transparent 8px 16px),linear-gradient(#ffd34d,#ff8a1f);box-shadow:0 4px 0 #a34d00}
+nav button:disabled{opacity:.45!important}
+.k.sol{background:linear-gradient(#4c1d95,#0b0626)!important;box-shadow:0 0 10px #c084fc88}
+.k.gud::after{display:none}
+</style>
+<script>
+const kat={
+Dyr:'🐜Maur,🐭Mus,🐔Høne,🐑Sau,🦊Rev,🫎Elg,🐺Ulv,🦈Hai,🦖T-rex,🐉Drage',
+Ting:'🧦Sokk,🥄Skje,🪑Stol,🚲Sykkel,🎸Gitar,📱Mobil,🏎️Racerbil,🚀Rakett,💎Diamant,👑Kongekrone',
+Mat:'🥔Potet,🥕Gulrot,🍞Brød,🧇Vaffel,🌭Pølse,🌮Taco,🍕Pizza,🍣Sushi,🎂Kake,🍯Gullhonning',
+Personer:'🧍Nabo,🧑‍🏫Lærer,🧑‍🍳Kokk,🧑‍🚒Brannmann,🧑‍🚀Astronaut,🧙Trollmann,⚽Ødegaard,⚽Mbappé,⚽Messi,⚽Haaland',
+Natur:'🪨Stein,🍂Løv,🌲Gran,🌸Blomst,🌊Bølge,⛰️Fjell,🌋Vulkan,🌈Regnbue,🌌Nordlys,🪐Planet'};
+const tier=['Vanlig','Uvanlig','Sjelden','Super sjelden','Episk','Heroisk','Mytisk','Legendarisk','Guddommelig','Ustoppelig','Gull','Gud'];
+const farge=['#6b7280','#2f9e44','#1c7ed6','#d62828','#ec4899','#f97316','#f8fafc','#7c3aed','#06b6d4','#0a0a0a','#b8860b','#2e1065'];
+const vekt=[30,22,16,11,8,5,4,2.5,1,.5];
+const $=id=>document.getElementById(id);
+let samling=new Set(),pakker=0,ac;
+try{const d=JSON.parse(localStorage.pakker||'null');if(d){samling=new Set(d.s);pakker=d.p}}catch(e){}
+samling=new Set([...samling].map(x=>x.replace(/^[^A-ZÆØÅa-z]+/,'')));
+const alle={};
+Object.entries(kat).forEach(([k,l])=>l.split(',').forEach((x,t)=>{const [,ikon,navn]=x.match(/^([^A-ZÆØÅa-z]+)(.*)$/);alle[navn]={navn,ikon,t,k}}));
+[['Ninja','🥷','Personer',6],['Sverd','🗡️','Ting',7],['Enhjørning','🦄','Dyr',7],['Tryllestav','🪄','Ting',8],['Komet','☄️','Natur',8],['Føniks','🐦‍🔥','Dyr',9],['UFO','🛸','Ting',9],['Våt sokk','🧦','Ting',0],['Gammel banan','🍌','Mat',0],['Sint gås','🪿','Dyr',2],['Dorull','🧻','Ting',1],['Brunost','🧀','Mat',3],['Svett joggesko','👟','Ting',1],['Disco-potet','🪩','Mat',4],['Bestemor med kjevle','👵','Personer',5],['Kaktus med solbriller','🌵','Natur',3],['Ninjahamster','🐹','Dyr',5],['Gressklipper','🚜','Ting',4],['Nissen','🎅','Personer',6]].forEach(([navn,ikon,k,t])=>alle[navn]={navn,ikon,k,t,ekstra:1});
+[['Kreftkuren','🧬'],['Månelandingen','🌕'],['Hjulet','🛞'],['Ilden','🔥'],['Penicillin','💊'],['Elektrisiteten','⚡'],['Internett','🌐'],['Boktrykkerkunsten','📖'],['Vaksinen','💉']].forEach(([navn,ikon])=>alle[navn]={navn,ikon,k:'Historie',t:10});
+const mer={Dyr:'Katt🐱0,Hund🐶1,Frosk🐸1,Pingvin🐧2,Panda🐼3,Sint ekorn🐿️3,Løve🦁5,Blekksprut🐙4,Hval🐋5,Ku på rulleskøyter🐄4,Mammut🦣7,Yeti🦍8',Ting:'Teskje🥄0,Paraply☂️1,Ostehøvel🔪2,Fjernkontrollen som forsvant📺3,Kompass🧭3,Teleskop🔭5,Robot🤖6,Magnet🧲2,Trampoline🤸2,Ufyselig vekkerklokke⏰1,Tidsmaskin⏳9,Skjold🛡️6',Mat:'Is🍦1,Egg🥚0,Ost🧀1,Lutefisk🐟2,Rømmegrøt🥣3,Fårikål🍲4,Kjøttkake🧆2,Sjokolade🍫3,Chili fra helvete🌶️5,Julepølse🌭2,Gulleple🍎8,Melk🥛0',Personer:'Postmann📮1,Lege🩺4,Forsker🧑‍🔬5,Viking🪓6,Pirat🏴‍☠️5,Ridder🤺6,Konge🫅7,Svigermor💅4,Sovende vaktmester😴0,Rørlegger🔧2,Oppfinner💡7,Superhelt🦸8',Natur:'Snø❄️0,Gjørme🟤0,Elv🏞️2,Sopp🍄1,Foss💦4,Isbre🧊5,Lyn🌩️6,Tornado🌪️7,Sola☀️9,Måne🌙7,Fjord⛵4,Meteor🌠8'};
+Object.entries(mer).forEach(([k,l])=>l.split(',').forEach(x=>{const [,navn,ikon,t]=x.match(/^([A-Za-zÆØÅæøå -]+)(.+?)(\d)$/);alle[navn]={navn,ikon,k,t:+t,ekstra:1}}));
+[['Skrivekunsten','✍️'],['Antibiotika','🧫'],['DNA','🧬'],['Flymaskinen','✈️'],['Lyspæren','💡'],['Telefonen','☎️'],['Datamaskinen','💻'],['Jordbruket','🌾'],['Rent vann','🚰'],['Solenergi','🔆'],['Matematikken','➗']].forEach(([navn,ikon])=>alle[navn]={navn,ikon,k:'Historie',t:10});
+const nye={Dyr:'Snegle🐌0,Marihøne🐞0,Due🕊️0,Gris🐖0,Ekorn🌰1,And🦆1,Geit🐐1,Kanin🐇1,Pinnsvin🦔1,Ugle🦉2,Bever🦫2,Oter🦦2,Flaggermus🦇2,Krabbe🦀2,Villsvin🐗3,Reinsdyr🦌3,Ørn🦅3,Delfin🐬3,Kamel🐪3,Krokodille🐊4,Bjørn🐻4,Gorilla🦍4,Skorpion🦂4,Tiger🐅5,Elefant🐘5,Neshorn🦏5,Isbjørn🐻‍❄️6,Kongekobra🐍6,Spekkhogger🐋7,Kjempeblekksprut🦑7,Kraken🐙8,Megalodon🦈9',Ting:'Binders📎0,Viskelær🧽0,Blyant✏️0,Bøtte🪣0,Hammer🔨1,Lommelykt🔦1,Saks✂️1,Nøkkel🔑2,Kikkert🔍2,Kamera📷2,Timeglass⏳3,Anker⚓3,Motorsag🪚3,Fiolin🎻4,Motorsykkel🏍️4,Seilbåt⛵4,Helikopter🚁5,Ubåt🚢5,Mikroskop🔬5,Vikingskip🛶6,Katapult🏹6,Satellitt🛰️7,Jagerfly🛩️7,Romstasjon🏗️8,Excalibur⚔️9',Mat:'Knekkebrød🍘0,Løk🧅0,Ris🍚0,Eple🍎0,Banan🍌1,Agurk🥒1,Suppe🥣1,Pannekake🥞2,Lefse🫓2,Jordbær🍓2,Hamburger🍔3,Pinnekjøtt🍖3,Kanelbolle🥐3,Hummer🦞4,Ananas🍍4,Ramen🍜4,Biff🥩5,Bløtkake🍰5,Trøffel🍄‍🟫6,Kaviar🫙6,Safran🌼7,Manna🍞8',Personer:'Elev🧑‍🎓0,Baker👨‍🍳1,Bonde🧑‍🌾1,Fisker🎣1,Snekker🪚2,Sykepleier👩‍⚕️2,Politi👮2,Maler🧑‍🎨3,Forfatter✍️3,Musiker🎤3,Detektiv🕵️4,Pilot🧑‍✈️4,Dommer🧑‍⚖️4,Samurai🥷5,Gladiator🛡️5,Alkymist⚗️6,Spartaner🔱6,Dronning👸7,Strateg♟️7,Geni🧠8',Natur:'Kvist🌿0,Sand🏖️0,Dam💧0,Mose🌱0,Kløver🍀1,Eik🌳1,Regn🌧️1,Bekk🏞️2,Tåke🌫️2,Grotte🕳️3,Korallrev🪸3,Ørken🏜️3,Øy🏝️4,Regnskog🌴4,Jordskjelv🫨5,Geysir⛲5,Snøskred🏔️6,Malstrøm🌀6,Stjerneskudd🌠7,Solformørkelse🌑8,Galakse🌌9'};
+Object.entries(nye).forEach(([k,l])=>l.split(',').forEach(x=>{const [,navn,ikon,t]=x.match(/^([A-Za-zÆØÅæøå -]+)(.+?)(\d)$/);if(!alle[navn])alle[navn]={navn,ikon,k,t:+t,ekstra:1}}));
+'Alfabetet🔤,Tallet null0️⃣,Kompasset🧭,Papiret📄,Kalenderen📅,Klokken🕰️,Såpen🧼,Bedøvelse😴,Røntgen🩻,Dampmaskinen🚂,Radioen📻,Kjøleskapet🧊,Plogen🚜,Demokratiet🗳️,Menneskerettighetene🕊️,Gravitasjonsloven🍏,Evolusjonsteorien🐒,Hubble-teleskopet🔭,Sikkerhetsbeltet🚗,Briller👓'.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå -]+)(.+)$/);if(!alle[navn])alle[navn]={navn,ikon,k:'Historie',t:10}});
+const guder='Odin👁️,Tor🔨,Frøya🐈,Loke🎭,Balder☀️,Heimdall📯,Zevs⚡,Athena🦉,Poseidon🔱,Hades💀,Apollon🏹,Artemis🌙,Ra🌞,Anubis🐺,Isis🪽'.split(',').map(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå]+)(.+)$/);alle[navn]={navn,ikon,k:'Guder',t:11};return navn});
+const flere={Dyr:'Meitemark🪱,Lemen🐹;Høk🐦,Torsk🐟;Grevling🦡,Sel🦭;Gaupe🐈,Elgokse🫎;Flodhest🦛,Sjiraff🦒;Ulveflokk🐺,Moskus🐂;Snøleopard🐆,Hvithai🦈;Blåhval🐳,Brontosaurus🦕;Kimære🐐,Hydra🐍',Ting:'Korktrekker🍾,Kost🧹;Strikkepinner🧶,Tau🪢;Sekk🎒,Telt⛺;Trekkspill🪗,Snøbrett🏂;Gravemaskin🚧,Lokomotiv🚂;Luftballong🎈,Racerbåt🚤;Superdatamaskin🖥️,Ringbrynje⛓️;Romferge🚀,Partikkelakselerator⚛️;Gungne🔱,Pandoras eske📦',Mat:'Havregryn🌾,Kålrot🥬;Vannmelon🍉,Polarbrød🥪;Raspeball🥟,Sursild🐟;Bacon🥓,Multekrem🫐;Kebab🥙,Fiskesuppe🍲;Sjømattallerken🦐,Elggryte🥘;Bryllupskake🎂,Kongekrabbe🦀;Ambrosia🍯,Gyllen kylling🍗;Iduns eple🍏,Mjød🍺',Personer:'Nabogutt🧒,Vaskehjelp🧹;Budbringer🚴,Gartner🧑‍🌾;Elektriker🔌,Tømrer🪚;Journalist📰,Kaptein⚓;Kirurg🩺,Arkitekt📐;Fjellklatrer🧗,Spion🕶️;Astronom🔭,Keiser👑;Nobelprisvinner🏅,Oppdager🧭;Mester Yoga🧘,Orakelet🔮',Natur:'Stein i skoen🪨,Siv🌾;Bjørk🌳,Hagl🌨️;Myr🟤,Solsikke🌻;Foss om våren💦,Midnattssol🌅;Lavastrøm🌋,Tidevann🌊;Sandstorm🏜️,Orkan🌀;Kirsebærlund🌸,Krystallgrotte💎;Supervulkan🌋,Asteroide☄️;Svart hull🕳️,Supernova💥'};
+Object.entries(flere).forEach(([k,l])=>l.split(';').forEach((gr,t)=>gr.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå -]+)(.+)$/);if(!alle[navn])alle[navn]={navn,ikon,k,t,ekstra:1}})));
+'Vannhjulet🎡,Seilet⛵,Glasset🥃,Jernet⚒️,Kunstig gjødsel🧪,Pasteurisering🥛,Telegrafen📟,Blindeskrift⠃,GPS📍,Transistoren🔌,Laseren🔦,Kjernekraft☢️,Vindkraft🌬️,Organtransplantasjon🫀,Periodesystemet⚗️,Relativitetsteorien⏱️,Skolen🏫,Sykkelhjulet🚲,Toalettet🚽,Fredsavtalen🤝'.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå -]+)(.+)$/);if(!alle[navn])alle[navn]={navn,ikon,k:'Historie',t:10}});
+'Frigg🧶,Njord🌊,Idun🍏,Hera🦚,Ares⚔️,Hermes🪽,Osiris🌾,Horus🦅'.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå]+)(.+)$/);alle[navn]={navn,ikon,k:'Guder',t:11};guder.push(navn)});
+const ekstra2={Dyr:'Bille🪲,Maur i buksa🐜,Høneflokk🐔;Lam🐑,Kylling🐤;Svane🦢,Papegøye🦜;Lama🦙,Struts🦤,Påfugl🦚;Koala🐨,Dovendyr🦥;Sebra🦓,Leopard🐆;Bison🦬,Flamingo🦩;Manet🪼,Alligator🐊;Jerv🦡,Kondor🦅',Ting:'Såpeboble🫧,Ballong🎈,Terning🎲;Bjelle🔔,Lupe🔎;Ryggsekk🎒,Skateboard🛹;Gitarforsterker📻,Bumerang🪃;Ljå🌾,Pil og bue🏹;Kanon💣,Luftskip🎈;Traktor🚜,Fallskjerm🪂;Brannbil🚒,Seilskute⛵;Hurtigtog🚄,Isbryter🚢;Kronjuvel💎,Trylleteppe🧞',Mat:'Potetmos🥔,Kjeks🍪,Popkorn🍿;Yoghurt🥛,Sitron🍋;Kiwi🥝,Paprika🫑;Avokado🥑,Mango🥭;Lasagne🍝,Curry🍛;Dumpling🥟,Croissant🥐;Fondue🫕,Paella🥘;Ostekake🍰,Reker🦐;Marsipankake🎂,Akevitt🥃;Gyllen ost🧀,Stjernekake🌟',Personer:'Nyfødt👶,Turist📸,Syklist🚴;Ballettdanser🩰,Bibliotekar📚;Skiløper⛷️,Surfer🏄;Klovn🤡,Tryllekunstner🎩;Komponist🎼,Dirigent🎶;Brytermester🤼,Bueskytter🏹;Tannlege🦷,Ingeniør📏;Ambassadør🕊️,Admiral⚓;Vismann📜,Professor🎓;Legende🌟,Mestersmed⚒️',Natur:'Dugg💧,Gresstrå🌱,Grus🪨;Tulipan🌷,Bølgeskvulp🌊;Palme🌴,Hvitveis🌼;Lønneblad🍁,Kildevann🚰;Klippe⛰️,Lagune🏝️;Varm kilde♨️,Elvedelta🏞️;Lynstorm⛈️,Isfjell🧊;Dobbel regnbue🌈,Verdenstreet🌳;Stjernetåke🌌,Halvmåne🌙;Ringplanet🪐,Kvasar✨'};
+Object.entries(ekstra2).forEach(([k,l])=>l.split(';').forEach((gr,t)=>gr.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå -]+)(.+)$/);if(!alle[navn])alle[navn]={navn,ikon,k,t,ekstra:1}})));
+const tekst={Haaland:'Født på Bryne, skyter hardere enn lynet, er verdens beste fotballspiller.',Odin:'Den øverste guden i norrøn mytologi.',Tor:'Tordenguden med hammeren Mjølner.',Leonidas:'Spartas konge som falt ved Thermopylene.','Julius Cæsar':'Romersk hærfører og hersker.','Djengis Khan':'Grunnla Mongolriket.',Einstein:'Fysikeren bak relativitetsteorien.'};
+'Einstein:8,Marie Curie:7,Nelson Mandela:7,Martin Luther King:7,Amelia Earhart:5,Charlie Chaplin:4,Pelé:6,Muhammad Ali:6,Usain Bolt:5,Magnus Carlsen:5,Marit Bjørgen:4,Stephen Hawking:6,Frida Kahlo:3,Walt Disney:4,Neil Armstrong:5,Malala:4,Michael Jordan:5,Serena Williams:4'.split(',').forEach(x=>{const [navn,t]=x.split(':');if(!alle[navn])alle[navn]={navn,ikon:'🌟',k:'Personer',t:+t,ekstra:1}});
+'Djengis Khan🏇,Julius Cæsar🏛️,Leonidas🛡️,Aleksander den store🐎,Napoleon🎩,Kleopatra👑,Attila🏹,Jeanne d’Arc⚔️,Ragnar Lodbrok🪓,Spartacus⛓️,Harald Hardråde🚣,Vlad Dracula🦇'.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([\p{L}’ ]+)(.+)$/u);alle[navn]={navn,ikon,k:'Udødelige',t:11};guder.push(navn)});
+[['Norsk fotballspiller.','⚽','Alexander Sørloth:5,Antonio Nusa:4,Oscar Bobb:4,Sander Berge:4,Julian Ryerson:3,Patrick Berg:3,Kristoffer Ajer:3,Leo Østigård:3,Ørjan Nyland:3,David Møller Wolfe:3,Andreas Schjelderup:4,Jørgen Strand Larsen:4,Fredrik Aursnes:4'],
+['Fotballspiller kjent fra Premier League.','⚽','Mohamed Salah:7,Kevin De Bruyne:7,Bukayo Saka:6,Cole Palmer:6,Virgil van Dijk:6,Bruno Fernandes:5,Declan Rice:5,Phil Foden:5,Son Heung-min:5,Harry Kane:7'],
+['Fotballegende.','🏆','Pelé:9,Maradona:9,Cristiano Ronaldo:8,Zinedine Zidane:8,Ronaldinho:7,David Beckham:6,Thierry Henry:7,Wayne Rooney:6,Steven Gerrard:5,Ole Gunnar Solskjær:6,John Arne Riise:4,John Carew:3'],
+['Norsk idrettsstjerne.','🥇','Johannes Høsflot Klæbo:7,Karsten Warholm:6,Jakob Ingebrigtsen:6,Magnus Carlsen:8,Viktor Hovland:5,Casper Ruud:4,Therese Johaug:5,Marit Bjørgen:7'],
+['Skuespiller.','🎬','Kristofer Hivju:3,Aksel Hennie:2,Renate Reinsve:3,Pia Tjelta:1,Jon Øigarden:1,Leonardo DiCaprio:6,Tom Hanks:6,Meryl Streep:6,Dwayne Johnson:5,Zendaya:4,Morgan Freeman:6,Tom Cruise:5,Margot Robbie:4,Ryan Reynolds:3,Keanu Reeves:5,Emma Watson:3,Daniel Craig:4,Idris Elba:3,Rowan Atkinson:5,Judi Dench:4'],
+['Artist eller programleder.','🎤','Kygo:4,Aurora:3,Sigrid:2,Astrid S:2,Karpe:3,Kurt Nilsen:1,Fredrik Skavlan:1,Taylor Swift:7,Beyoncé:6,Ed Sheeran:4,Billie Eilish:4,Michael Jackson:8,Freddie Mercury:8,Elton John:6,Adele:5,Eminem:5']]
+.forEach(([info,ikon,l])=>l.split(',').forEach(x=>{const [navn,t]=x.split(':');if(!alle[navn]){alle[navn]={navn,ikon,k:'Personer',t:+t,ekstra:1};tekst[navn]=info}}));
+[['Guder',l=>guder.push(l),'Vishnu🪷,Shiva🔱,Amaterasu☀️,Quetzalcoatl🐍,Freyr🌾,Sif👑,Brage🎶,Demeter🌾,Hefaistos🔨,Bastet🐈,Thoth📜,Ull🏹'],['Udødelige',l=>guder.push(l),'William Shakespeare✍️,Leonardo da Vinci🎨,Wolfgang Amadeus Mozart🎼,Isaac Newton🍏,Marie Curie⚗️,Albert Einstein🧠,Roald Amundsen🧭,Henrik Ibsen📜,Edvard Munch🖼️,Nikola Tesla⚡,Martin Luther King🕊️,Florence Nightingale🏮,Galileo Galilei🔭,Sokrates🏛️,Saladin⚔️,Boudica🛡️,Miyamoto Musashi⚔️,Ada Lovelace💻']].forEach(([k,legg,l])=>l.split(',').forEach(x=>{const [,navn,ikon]=x.match(/^([A-Za-zÆØÅæøå ]+)(.+)$/);if(!alle[navn]){alle[navn]={navn,ikon,k,t:11};legg(navn)}}));
+const fyll=(liste,k)=>{for(const x of liste.split(',')){if(Object.values(alle).filter(c=>c.k===k).length>=60)break;const i=x.search(/[^A-Za-zÆØÅæøå’ ]/),navn=x.slice(0,i);if(!alle[navn]){alle[navn]={navn,ikon:x.slice(i),k,t:11};guder.push(navn)}}};
+fyll('Kali🗡️,Ganesha🐘,Brahma🪷,Indra⚡,Lakshmi💰,Saraswati🎶,Apollo☀️,Jupiter🌩️,Mars⚔️,Venus🌹,Neptun🌊,Diana🌙,Dionysos🍇,Afrodite💞,Persefone🌸,Pan🎵,Nike🏆,Kronos⏳,Gaia🌍,Uranus🌌,Set🏜️,Hathor🐄,Sobek🐊,Ptah🔨,Nut🌠,Ma’at🪶,Hel💀,Ægir🌊,Ran🕸️,Skadi🎿,Vidar👢,Tyr✋,Hod🎯,Izanagi🔱,Tsukuyomi🌕,Inari🦊,Raijin🥁,Huitzilopochtli🔥,Tlaloc🌧️,Enlil🌬️,Isjtar⭐,Marduk🐉,Morrigan🐦‍⬛,Lugh🗡️,Perun⚡,Pele🌋,Maui🪝,Anansi🕷️','Guder');fyll('Hannibal🐘,Cyrus den store👑,Ramses II🏺,Tutankhamon⚱️,Sun Tzu📜,Konfutse📖,Arkimedes🛁,Aristoteles🏛️,Platon💭,Homer🎼,Marco Polo🧭,Columbus⛵,Magellan🌍,Jeanne d’Arc⚜️,Richard Løvehjerte🦁,Robin Hood🏹,Harald Hårfagre👑,Olav den hellige✝️,Leif Eiriksson🚢,Fridtjof Nansen🎿,Sonja Henie⛸️,Michelangelo🗿,Vincent van Gogh🌻,Pablo Picasso🎨,Johann Sebastian Bach🎹,Ludwig van Beethoven🎼,Charles Darwin🐢,Stephen Hawking🌌,Abraham Lincoln🎩,Winston Churchill🎖️,Nelson Mandela✊,Mahatma Gandhi🕊️,Anne Frank📔,Rosa Parks🚌,Amelia Earhart🛩️,Neil Armstrong🌕,Muhammad Ali🥊,Bruce Lee🥋,Elvis Presley🎤,Marilyn Monroe💋,Charlie Chaplin🎬,Walt Disney🏰,Hatshepsut🏺,Katarina den store👑,William Wallace🗡️','Udødelige');
+['Messi','Cristiano Ronaldo'].forEach(n=>Object.assign(alle[n],{t:9,ekstra:1}));
+const oppskrifter=`Ulv+Trollmann=🐺Varulv
+Drage+Brannmann=🐲Dragetemmer
+Drage+Nordlys=🐉Nordlysdrage
+T-rex+Vulkan=🦖Lava-rex
+Hai+Bølge=🦈Tsunamihai
+Elg+Gran=🫎Skogens konge
+Sau+Sokk=🧶Ullmonster
+Potet+Gulrot=🍲Kjempesuppe
+Brød+Pølse=🌭Superpølse
+Kokk+Pizza=👨‍🍳Pizzamester
+Astronaut+Rakett=🛸Romkaptein
+Sykkel+Rakett=🚲Rakettsykkel
+Gitar+Trollmann=🎸Trollrocker
+Stein+Fjell=🗿Fjelltroll
+Blomst+Regnbue=🌺Regnbueblomst
+Haaland+Kongekrone=👑Kong Haaland
+Katt+Robot=🤖Robokatt
+Hund+Superhelt=🦸Superhund
+Frosk+Kongekrone=🐸Froskeprins
+Pingvin+Snø=🐧Iskeiser
+Panda+Ridder=🐼Pandaridder
+Løve+Konge=🦁Løvekongen
+Hval+Fjord=🐳Fjordgigant
+Mammut+Isbre=🦣Urmammut
+Yeti+Snø=⛄Snømonster
+Viking+Skjold=🛡️Skjoldkriger
+Pirat+Kompass=🗺️Skattejeger
+Lege+Robot=🦾Legebot
+Forsker+Teleskop=🔭Stjernetyder
+Oppfinner+Tidsmaskin=⏰Tidsherre
+Lyn+Viking=🔨Tordengud
+Tornado+Ku på rulleskøyter=🌪️Tornadoku
+Ost+Mus=🐭Ostekonge
+Egg+Høne=🐣Gullkylling
+Lutefisk+Viking=🐟Lutefiskkriger
+Melk+Sjokolade=🥤Kakaomester
+Is+Sola=💧Smelteis
+Sopp+Trollmann=🍄Soppheks
+Gulleple+Ridder=🍏Udødelig ridder
+Meteor+T-rex=🦴Dinodommedag
+Teskje+Magnet=🥄Skjemagnet
+Postmann+Sint gås=🪿Gåsepost
+Svigermor+Chili fra helvete=😈Dragesvigermor
+Varulv+Måne=🌕Fullmånevarg
+Superpølse+Lyn=🌭Turbopølse
+Brunost+Rømmegrøt=🤠Norgespakka
+Katt+Sjokolade=🐱Kakaokatt
+Hund+Pølse=🌭Pølsehund
+Sint ekorn+Hammer=🔨Snekkerekorn
+Ugle+Forfatter=🦉Eventyrugle
+Bever+Motorsag=🦫Dambygger
+Ørn+Viking=🦅Havørnkriger
+Bjørn+Skjold=🐻Vaktbjørn
+Tiger+Lyn=🐅Lyntiger
+Elefant+Maler=🎨Kunstnerelefant
+Isbjørn+Snø=❄️Polarkonge
+Delfin+Musiker=🐬Syngende delfin
+Kraken+Vikingskip=🦑Skipssluker
+Megalodon+Ubåt=🦈Dypets skrekk
+Fiolin+Geit=🐐Spillegeit
+Kamera+Turist=📸Verdensfotograf
+Anker+Fisker=⚓Havets mester
+Helikopter+Sykepleier=🚁Luftambulanse
+Mikroskop+Lege=🔬Kurjeger
+Excalibur+Ridder=⚔️Kongeridder
+Timeglass+Alkymist=⌛Evighetsmester
+Banan+Gorilla=🦍Banankonge
+Eple+Geni=🍏Tyngdetenker
+Pannekake+Jordbær=🥞Festpannekake
+Lefse+Kanelbolle=🫓Bestemorbakst
+Pinnekjøtt+Nissen=🎄Julaften
+Hummer+Kaviar=🦞Luksusfat
+Safran+Baker=🥐Gullbaker
+Bonde+Traktor=🚜Storbonde
+Politi+Hund=🐕Politihund
+Detektiv+Lommelykt=🔦Nattdetektiv
+Pilot+Jagerfly=🛩️Toppilot
+Samurai+Sverd=🗡️Sverdmester
+Dronning+Kongekrone=👸Regentdronning
+Gladiator+Løve=🏟️Arenahelt
+Spartaner+Skjold=🛡️Muren
+Eik+Lyn=🌳Tordeneik
+Regn+Sola=🌈Sommerregnbue
+Ørken+Kamel=🏜️Karavane
+Korallrev+Krabbe=🦀Revvokter
+Grotte+Flaggermus=🦇Grottefyrste
+Galakse+Romstasjon=🛸Galaksebase
+Vulkan+Drage=🐲Magmadrage
+Jordskjelv+Gravemaskin=🏚️Grunnbryter
+Svart hull+Forsker=🕳️Romknuser
+Frosk+Dam=🐸Damkonge
+Snegle+Rakett=🐌Turbosnegle`.split('\n').map(r=>{const [a,b,c]=r.split(/[+=]/);const [,ikon,navn]=c.match(/^([^A-ZÆØÅa-z]+)(.*)$/);
+const t=Math.min(Math.max(alle[a].t,alle[b].t)+2,9);alle[navn]={navn,ikon,t,k:'Kombinert',komb:1};return{a,b,navn}});
+const G=(id,a,b)=>`<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`,M='url(#m)';
+const tegn={
+Ulv:['#d5d9df','#3b414d',P('M25 10L40 28H60L75 10L72 42L60 62L50 72L40 62L28 42Z',M)+P('M40 50L50 72L60 50L50 56Z','#eee')+P('M35 38l10 3-7 4ZM65 38l-10 3 7 4Z','#ffcc00')],
+Drage:['#7be07b','#0d4a2a',P('M50 40L5 15L18 45L8 50L40 55ZM50 40L95 15L82 45L92 50L60 55Z','#2a7a4a')+P('M40 22L45 32H55L60 22L62 45L50 70L38 45Z',M)+P('M43 42h5l-3 4ZM57 42h-5l3 4Z','#ffd000')],
+Hai:['#b8d4e8','#27506e',P('M8 45Q40 18 72 40L94 22L86 46L94 66L72 52Q40 68 8 45ZM42 30L55 10L60 33Z',M)+P('M10 47Q28 52 38 50L12 49Z','#fff')+P('M22 40a2 2 0 1 0 .1 0','#000')],
+Rakett:['#ffffff','#8a93a8',P('M50 5Q68 25 62 55H38Q32 25 50 5Z',M)+P('M38 42L25 65L40 55ZM62 42L75 65L60 55Z','#d62839')+P('M50 22a8 8 0 1 0 .1 0','#3fa9f5')+P('M42 56Q50 80 58 56Z','#ffa200')],
+Diamant:['#eaffff','#1479b8',P('M28 18H72L90 35L50 70L10 35Z',M)+P('M28 18L38 35L50 18L62 35L72 18M10 35H90L50 70L38 35M62 35L50 70','none" stroke="#fff')],
+Kongekrone:['#fff3a0','#a86b00',P('M18 62L12 20L34 40L50 12L66 40L88 20L82 62Z',M)+P('M50 47l7 7-7 7-7-7Z','#c1121f')],
+Vulkan:['#8d6e63','#2b1b17',P('M5 75L38 28H62L95 75Z',M)+P('M38 28H62L56 45L52 36L46 56L43 36Z','#ff5400')+P('M42 26Q30 5 48 12Q55 0 64 12Q75 14 58 26Z','#ffaa00')],
+Fjell:['#aab4c2','#2f3a4c',P('M0 75L35 18L52 45L68 28L100 75Z',M)+P('M26 33L35 18L44 33L37 29L33 36ZM61 37L68 28L76 41L68 37Z','#fff')],
+Trollmann:['#b48cff','#2d146b',P('M50 4L68 36H32Z',M)+P('M38 36H62V48L50 75L38 48Z','#eee')+P('M42 36h16v10H42Z','#e8b890')+P('M22 75L36 52L64 52L78 75Z',M)],
+Drakt:['#ff6b6b','#8b0f1a',P('M35 10L12 24L22 40L31 35V70H69V35L78 40L88 24L65 10Q50 22 35 10Z',M)+P('M45 30h10v28h-7V38h-3Z','#fff')]};
+['Haaland','Messi','Mbappé','Ødegaard','Kong Haaland'].forEach(n=>tegn[n]=tegn.Drakt);
+const figur=(a,b,d)=>[a,b,d];
+const ikonTegn={'⚽':tegn.Drakt,
+'🎬':figur('#ffffff','#4b5563',P('M20 30H80V68H20Z',M)+P('M18 18L78 8L80 22L20 32Z','#111')+P('M28 17l10-2-6 13-10 2ZM52 13l10-2-6 13-10 2Z','#fff')),
+'🎤':figur('#f1f5f9','#475569',P('M50 8a15 15 0 1 0 .1 0',M)+P('M45 37H55L52 68H48Z','#111')+P('M38 18h24M36 24h28M38 30h24','none" stroke="#0007')),
+'🏆':figur('#fff3a0','#a86b00',P('M32 12H68Q68 45 50 48Q32 45 32 12ZM46 47h8v14h12v8H34v-8h12Z',M)+P('M32 18H20Q20 35 38 37M68 18H80Q80 35 62 37','none" stroke="#d99a00" stroke-width="4')),
+'🥇':figur('#fff3a0','#b7791f',P('M32 5H45L55 32H43ZM68 5H55L45 32H57Z','#c1121f')+P('M50 28a21 21 0 1 0 .1 0',M)+P('M47 40h6v20h-6v-14l-5 3v-7Z','#fff')),
+'🪓':figur('#e5e7eb','#64748b',P('M46 8H53V70H46Z','#8b5a2b')+P('M53 12Q82 8 80 40Q68 30 53 34Z',M)),
+'⚔️':figur('#f8fafc','#64748b',P('M22 8L66 52L60 58L16 14V8ZM78 8L34 52L40 58L84 14V8Z',M)+P('M52 58l16-12 5 5-13 15ZM48 58L32 46l-5 5 13 15Z','#a86b00')),
+'👑':tegn.Kongekrone,'🐉':tegn.Drage,'🐺':tegn.Ulv,'🦈':tegn.Hai,'🚀':tegn.Rakett,'💎':tegn.Diamant,'🌋':tegn.Vulkan};
+function art(c){const t=tegn[c.navn]||ikonTegn[c.ikon];if(!t)return `<b>${c.ikon}</b>`;
+ return `<svg class="art" viewBox="0 0 100 75">${G('b','#fff',farge[c.t])}${G('m',t[0],t[1])}<rect width="100" height="75" fill="url(#b)"/><ellipse cx="50" cy="72" rx="32" ry="4" fill="#0005"/>${t[2]}</svg>`}
+let niv={};try{niv=JSON.parse(localStorage.niv||'{}')}catch(e){}
+const tall=(navn,base)=>{const c=alle[navn],m=c.op?1.35:c.komb?1.15:1,h=[...navn].reduce((q,z)=>q+z.charCodeAt(0),0)%10,r=x=>Math.round(x*m);const o={skade:r(10+c.t*10+h),liv:r(50+c.t*30+h*3),dodge:Math.min(r(3+c.t*4+h/2),45),blokk:Math.min(r(5+c.t*4+(9-h)/2),55)};if(!base&&niv[navn])for(const k in niv[navn].b)o[k]+=niv[navn].b[k];if(!base&&bunad[navn])for(const k in o)o[k]=Math.round(o[k]*(1.4+.1*((niv[navn]?.n||1)-1))*(bunad[navn]>=10?2:1));o.dodge=Math.min(o.dodge,75);o.blokk=Math.min(o.blokk,75);return o};
+let skadeT={};try{skadeT=JSON.parse(localStorage.skadeT||'{}')}catch(e){}
+for(const n in skadeT)skadeT[n]=Math.min(skadeT[n],Date.now()+1800000);try{localStorage.skadeT=JSON.stringify(skadeT)}catch(e){}
+const skadd=n=>skadeT[n]>Date.now();
+let skadet=[];
+let seire=0;try{seire=+localStorage.seire||0}catch(e){}
+const spes={Dyr:['Flokkjeger',{skade:1.2,dodge:1.2}],Ting:['Forsterket',{blokk:1.6}],Mat:['Næringsrik',{liv:1.4}],Personer:['Treningsleir',{skade:1.15,liv:1.15,blokk:1.15}],Natur:['Urkraft',{skade:1.35}],Kombinert:['Fusjonskraft',{skade:1.2,liv:1.2}]};
+const slår={Personer:'Mat',Mat:'Dyr',Dyr:'Natur',Natur:'Ting',Ting:'Personer'};
+function butikk(K,tilbud){
+ tilbud=tilbud||Object.values(alle).filter(c=>c.t===10).sort(()=>Math.random()-.5).slice(0,3);
+ K.innerHTML='<div class="bred">Handelsmannens butikk. Hvert gullkort koster 15 mynter.</div>';
+ tilbud.forEach(c=>{const d=kort(c.navn),b=document.createElement('button');b.className='opp';b.textContent=samling.has(c.navn)?'Eies':'Kjøp: 15 mynter';b.disabled=samling.has(c.navn)||mynter<15;
+  b.onclick=()=>{if(mynter<15||samling.has(c.navn))return;penger(-15);gi(c.navn);info();lyd(()=>klang(9));konfetti();butikk(K,tilbud)};d.appendChild(b);K.appendChild(d)});
+ const lave=[...samling].filter(n=>alle[n].t<4&&!bunad[n]&&!oppdrag.some(o=>o.n===n)),mulige=tilbud.filter(c=>!samling.has(c.navn)),bytt=document.createElement('div');
+ bytt.className='k velg';bytt.style.background='#5b3a1a';
+ bytt.innerHTML=`<strong>Gamble</strong><b>🎲</b><small>Gi 10 tilfeldige kort (★1–4) for 1 tilfeldig gullkort</small><small>${tilbud.brukt?'Brukt for denne gang':lave.reduce((q,n)=>q+(antall[n]||1),0)<10?'Du har for få lave kort':!mulige.length?'Du eier alle tre':'Trykk for å bytte'}</small>`;
+ let sikker=false;
+ bytt.onclick=()=>{
+  if(tilbud.brukt||lave.reduce((q,n)=>q+(antall[n]||1),0)<10||!mulige.length)return;
+  if(!sikker){sikker=true;bytt.lastChild.textContent='Trykk en gang til for å bekrefte';return}
+  tilbud.brukt=true;
+  const gitt=lave.flatMap(n=>Array(antall[n]||1).fill(n)).sort(()=>Math.random()-.5).slice(0,10),vunnet=mulige[Math.random()*mulige.length|0].navn;
+  gitt.forEach(n=>{antall[n]=(antall[n]||1)-1;if(antall[n]<1){delete antall[n];samling.delete(n)}});
+  gi(vunnet);info();lyd(()=>klang(9));konfetti();butikk(K,tilbud);
+  K.firstChild.textContent=`Du ga bort ${gitt.join(', ')} og fikk ${vunnet}!`;
+ };
+ K.appendChild(bytt);
+}
+spes.Guder=['Guddommelig kraft',{skade:1.4,liv:1.4}];
+spes.Historie=['Gjennombrudd',{skade:1.2,liv:1.2}];
+function arena(K){
+ const boks=h=>{const d=document.createElement('div');d.className='bred';d.innerHTML=h;K.appendChild(d);return d},knapp=(t,f,el=K)=>{const b=document.createElement('button');b.className='opp bred';b.textContent=t;b.onclick=f;el.appendChild(b);return b};
+ const bonus=l=>l.some(n=>alle[n].k==='Historie')?1:l.every(n=>alle[n].komb)?1.5:l.every(n=>alle[n].k===alle[l[0]].k)?3:l.every(n=>alle[n].t===alle[l[0]].t)?2:1;
+ K.innerHTML='';
+ if(samling.size<3)return boks('Du trenger minst 3 kort for å kjempe.');
+ if(stamina()<1)return boks('Tom for stamina.');stamina(-1);
+ boks(`Arena nivå ${seire+1}. Velg 3 kort. Samme kategori gir 3x styrke, samme sjeldenhet 2x! Tre kombinasjonskort gir 1,5x.<br><small>Personer slår mat, mat slår dyr, dyr slår natur, natur slår ting, ting slår personer. Dobbel skade!</small>`);
+ const ledige=[...samling].filter(n=>!borte(n));if(ledige.length<3)return boks('Du har for få ledige kort. Vent til oppdragene er ferdige.');
+ let friske=ledige.filter(n=>!skadd(n));if(friske.length<3){stamina(1);return boks('Du har for få friske kort. Skadde kort må hvile i 30 minutter.')}
+ const lag=[];
+ friske.sort(()=>Math.random()-.5).slice(0,12).forEach(n=>{const d=kort(n);d.classList.add('velg');d.onclick=()=>{
+  const i=lag.indexOf(n);if(i>=0)lag.splice(i,1);else if(lag.length<3)lag.push(n);
+  d.style.outline=lag.includes(n)?'5px solid #22c55e':'';start.textContent=lag.length<3?`Valgt ${lag.length} av 3`:bonus(lag)>1?`Videre med ${bonus(lag)}x bonus!`:'Videre';
+ };K.appendChild(d)});
+ const start=knapp('Valgt 0 av 3',()=>{if(lag.length<3)return;K.innerHTML='';boks('Velg modifier for laget');
+  [['Kortenes egne bonuser',null],['Berserk (mer skade, mindre liv)',{skade:1.5,liv:.7}],['Skyggesteg (mer dodge)',{dodge:2,skade:.9}]].forEach(([t,m])=>knapp(t,()=>kamp(lag,m)));scrollTo(0,0)});
+ function kamp(lag,mod){
+  
+  const lage=(n,egen)=>{const st=tall(n,!egen),m=egen?(mod||spes[alle[n].k][1]):{};for(const k in m)st[k]*=m[k];return st};
+  const styrk=(n,st,b)=>{st.skade*=b;st.liv*=b;for(const k in st)st[k]=Math.round(st[k]);st.dodge=Math.min(st.dodge,75);st.blokk=Math.min(st.blokk,75);return{n,st,hp:st.liv}};
+  const snitt=Math.min(9,Math.round(lag.reduce((q,n)=>q+alle[n].t,0)/3)+Math.floor(seire/4));
+  const fn=Object.values(alle).filter(c=>c.t<10&&Math.abs(c.t-snitt)<=1).sort(()=>Math.random()-.5).slice(0,3).map(c=>c.navn);
+  const meg=lag.map(n=>styrk(n,lage(n,1),bonus(lag))),fi=fn.map(n=>{const st=lage(n,0);st.skade*=1.15;st.liv*=1.15;return styrk(n,st,bonus(fn))});
+  let m=0,f=0,energi=1,neste=0;
+  const anim=(el,x,t)=>el.animate&&el.animate([{transform:'none'},{transform:x},{transform:'none'}],{duration:400,delay:t});
+  function slag(X,Y,g,vern,t,A,B,dir){
+   anim(A,`translateX(${dir*60}%) scale(1.1)`,t*1000);
+   if(Math.random()*100<Y.st.dodge){anim(B,`translateX(${dir*25}%) rotate(${dir*12}deg)`,t*1000+100);lyd(()=>effekt.dodge(t));return `${Y.n} dodget!`}
+   const krit=Math.random()<.12,fordel=slår[alle[X.n].k]===alle[Y.n].k,bl=Math.random()*100<(vern?75:Y.st.blokk);
+   let d=X.st.skade*g*(.85+Math.random()*.3)*(fordel?2:1)*(krit?1.5:1);d=Math.round(bl?d/2:d);Y.hp-=d;setTimeout(()=>{B.insertAdjacentHTML('beforeend',`<span class="dmg">-${d}</span>`);const u=B.querySelector('.hp u');if(u)u.style.width=Math.max(0,100*Y.hp/Y.st.liv)+'%'},t*1000+250);
+   anim(B,bl?'scale(.85)':`translateX(${dir*12}%) rotate(${dir*-10}deg)`,t*1000+200);lyd(()=>effekt[bl?'blokk':'treff'](t+.2));
+   return `${X.n}: ${d} skade${krit?', kritisk!':''}${fordel?', typefordel':''}${bl?' (blokkert)':''}`;
+  }
+  const status=l=>l.map(x=>x.hp>0?`${x.n} ${x.hp}`:'💀').join(', ');
+  function tegn(logg){
+   while(meg[m]&&meg[m].hp<=0)m++;while(fi[f]&&fi[f].hp<=0)f++;
+   K.innerHTML='';
+   if(m>2||f>2){slutt(f>2,logg);return}
+   const A=kort(meg[m].n),B=kort(fi[f].n,false,1);K.append(A,B);[[A,meg[m]],[B,fi[f]]].forEach(([el,x])=>el.insertAdjacentHTML('afterbegin',`<div class="hp"><u style="width:${100*x.hp/x.st.liv}%"></u><span>${x.hp}/${x.st.liv}</span></div>`));
+   neste=Math.random()<.3?1:0;
+   boks(styrketekst(meg[m].n,fi[f].n));
+   boks(`Du: ${status(meg)}<br>Fienden: ${status(fi)}<br>Energi ${energi}/3<br>${logg}<br>${neste?'⚠️ Fienden lader et kraftslag!':''}`);
+   let låst=false;const trykk=(t,pris,v)=>knapp(t,()=>{if(låst||energi<pris)return;låst=true;energi-=pris;tur(v,A,B)});
+   trykk('⚔️ Angrep (+1 energi)',0,'slag');trykk('💥 Kraftslag (2 energi)',2,'kraft');trykk('🛡️ Forsvar og kontre (+1 energi)',0,'vern');trykk('❤️ Helbred 30 % (3 energi)',3,'hel');
+   if(meg.filter((x,i)=>i>=m&&x.hp>0).length>1)trykk('🔁 Bytt kort',0,'bytt');
+  }
+  function tur(v,A,B){
+   const l=[],X=meg[m],Y=fi[f];
+   if(v==='slag'||v==='kraft')l.push(slag(X,Y,v==='kraft'?2:1,false,0,A,B,1));
+   if(v==='slag'||v==='vern')energi=Math.min(3,energi+1);
+   if(v==='hel'){X.hp=Math.min(X.st.liv,X.hp+Math.round(X.st.liv*.3));l.push('Du helbredet.')}
+   if(v==='bytt'){do{const x=meg.splice(m,1)[0];meg.push(x)}while(meg[m].hp<=0);l.push(`${meg[m].n} kommer inn.`)}
+   if(Y.hp>0){const mål=meg[m],før=mål.hp;l.push(slag(Y,mål,neste?1.8:1,v==='vern',.6,B,A,-1));
+    if(v==='vern'&&neste&&mål.hp<før){const k=Math.round(mål.st.skade*.8);Y.hp-=k;l.push(`Kontring! ${k} skade.`)}}
+   if(fi[f].hp<=0){const q=stat[meg[m].n]||(stat[meg[m].n]={d:0,o:0});q.d++;lagreStat()}
+   setTimeout(()=>{if(A.isConnected)tegn(l.join('<br>'))},1300);
+  }
+  function slutt(vant,logg){
+   const falt=meg.filter(x=>x.hp<=0).map(x=>x.n);falt.forEach(n=>skadeT[n]=Date.now()+1800000);try{localStorage.skadeT=JSON.stringify(skadeT)}catch(e){}
+   let melding=[];const før=lag.map(n=>{const u=niv[n];return{n,lv:u?u.n:1,x:u?u.x??u.xp*10:0}});
+   if(vant){lag.forEach(n=>{const u=niv[n]||(niv[n]={n:1,xp:0,b:{}});if(u.n<10&&(u.x=(u.x??u.xp*10)+10)>=krav(u.n)){u.n++;u.x=u.xp=0;const k=['skade','liv','dodge','blokk'][Math.random()*4|0],gr=tall(n)[k],pl=Math.ceil(k==='skade'||k==='liv'?gr*(.08+Math.random()**2*.5):2+Math.random()**2*15);u.b[k]=(u.b[k]||0)+pl;melding.push(`${n} nivå ${u.n}: +${pl} ${k}`)}});seire++;penger(0,5);stamina(1);konfetti()}
+   try{localStorage.niv=JSON.stringify(niv);localStorage.seire=seire;localStorage.skadet=JSON.stringify(skadet)}catch(e){}
+   boks(`${logg}<br>${vant?'Laget ditt vant! +5 tickets, +1 stamina':'Laget ditt tapte.'}<br>${melding.join('<br>')}${falt.length?'<br>Skadet: '+falt.join(', '):''}`);knapp('Ny kamp',()=>arena(K));
+   const rad=document.createElement('div');rad.className='bred tre';K.appendChild(rad);
+   if(vant)før.forEach((g,i)=>{
+    const u=niv[g.n],opp=u.n>g.lv,d=kort(g.n);
+    d.insertAdjacentHTML('beforeend',`<div class="xp"><u></u></div><small class="xt">${g.lv<10?'+10 XP':'Maks nivå'}</small>`);rad.appendChild(d);
+    const bar=d.querySelector('.xp u'),fra=g.lv<10?g.x/krav(g.lv)*100:100,til=opp?100:u.n<10?(u.x??0)/krav(u.n)*100:100;
+    bar.style.width=fra+'%';setTimeout(()=>{bar.style.width=til+'%';tone(523,0,.5);tone(784,.15,.6)},300+i*500);
+    if(opp)setTimeout(()=>{d.querySelector('.xt').textContent=`Level ${u.n}!`;if(d.animate)d.animate([{transform:'rotateY(0) scale(1)'},{transform:'rotateY(360deg) scale(1.15)'},{transform:'rotateY(720deg) scale(1)'}],{duration:1200,easing:'ease-out'});lyd(()=>klang(5));konfetti()},1400+i*500);
+   });
+  }
+  tegn('Kampen starter!');scrollTo(0,0);
+ }
+}
+let mynter=3,vinkel=0,snurrer=false,kobber=10;
+function lyd(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f()}catch(e){}}
+const effekt={
+ treff:t=>{tone(140,t,.2,'square');tone(70,t,.3,'sawtooth')},
+ blokk:t=>{tone(1200,t,.12,'square');tone(1800,t,.25)},
+ dodge:t=>[500,800,1200].forEach((f,i)=>tone(f,t+i*.05,.1,'sine'))};
+try{mynter=+(localStorage.mynter??3);kobber=+(localStorage.kobber??10)}catch(e){}
+let spiller=0,av=false;
+const akkorder=[[220,262,330,392],[175,220,262,330],[131,165,196,247],[196,247,294,330]];
+let buss,på={};try{på=JSON.parse(localStorage.beat||'{}')}catch(e){}
+av=!!på.av;
+function miks(){if(buss)return;buss=ac.createGain();buss.gain.value=på.vol??1;buss.connect(ac.destination)}
+function sus(t,l,v,hz){miks();const b=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),x=b.getChannelData(0);x.forEach((_,i)=>x[i]=(Math.random()*2-1)*(1-i/x.length));const q=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();q.buffer=b;f.type='bandpass';f.frequency.value=hz;g.gain.value=v;q.connect(f).connect(g).connect(buss);q.start(ac.currentTime+t)}
+const trommer=['Myke','Boom bap','Bossa','Trap'];
+function tromme(x){const t=på.tromme||0;
+ if(t===3){if(x===0||x===3||x===6)tone(50,0,.45,'sine',.14,buss);if(x===4)sus(0,.12,.06,1600);sus(0,.025,.012,8000);if(x%2)sus(.19,.025,.008,8000)}
+ if(t===0){if(x===0||x===5)tone(55,0,.3,'sine',.13,buss);if(x===2||x===6)sus(.02,.12,.035,900);if(x%2===0)sus(0,.03,.008,5000)}
+ if(t===1){if(x===0||x===3||x===5)tone(58,0,.28,'sine',.15,buss);if(x===2||x===6){sus(0,.14,.05,1300);tone(180,0,.1,'triangle',.03,buss)}sus(x%2?.07:0,.035,.014,6000)}
+ if(t===2){if(x===0||x===3||x===4||x===7)tone(62,0,.22,'sine',.11,buss);if(x===0||x===3||x===6)tone(520,0,.06,'triangle',.035,buss);sus(0,.05,x%2?.012:.022,4500);sus(.19,.04,.008,4500)}
+}
+function musikk(){if(spiller||av)return;lyd(()=>{miks();let i=0;const slag=()=>{const x=i%8,k=akkorder[(i>>3)%4],n=(f,t,l,v,type='sine')=>tone(f,t,l,type,v,buss);
+ if(x===0)n(k[0]/2,0,1.4,.07);
+ tromme(x);
+ const ins=(l,f)=>{const v=+på[l];if(v)f(v-1,[x,(x+3)%8,(x*3+2)%8][v-1])},spill=(mel,y,o)=>mel[y]===null?0:k[mel[y]%4]*o*(mel[y]>3?2:1);
+ ins('Jazz',(v,y)=>{if(y===1||y===4||v===2&&y===6)k.forEach((f,j)=>n(f*[1.5,2,1][v],.03+j*.012,.55,.012,'triangle'))});
+ ins('Fløyte',v=>{const f=spill([[2,null,3,4,null,3,null,1],[4,null,null,5,3,null,2,null],[0,1,2,null,4,null,3,null]][v],x,2);if(f){n(f,0,.6,.03);n(f*1.006,.04,.5,.011)}});
+ ins('Piano',v=>{const f=spill([[0,1,2,null,3,null,2,1],[0,null,2,3,4,null,3,null],[3,null,1,null,2,0,null,null]][v],x,1);if(f)n(f,0,1.4,.038);if(x===0)k.forEach((q,j)=>n(q,j*.05,2,.012))});
+ ins('Synth',(v,y)=>{if(x===0)k.forEach(f=>n(f*(v===2?2:1),.1,2.8,.009,'triangle'));if(y===3||y===6)n(k[v+1]*2,0,.3,.02,'triangle')});
+ ins('Klokker',(v,y)=>{if(y===3||v&&y===7)n(k[(y+v)%4]*[4,2,4][v],0,.9,.015)});
+ ins('Bass',(v,y)=>{if(y===3||y===4||v&&y===7)n(k[[0,2,1][v]]/2*(y===4&&v===1?2:1),0,.35,.08,'triangle')});
+ i++;spiller=setTimeout(slag,390)};slag()})}
+function dj(K){
+ const d=document.createElement('div');d.className='bred';d.textContent='Velg trommer og legg til det du vil:';K.appendChild(d);
+ const tb=document.createElement('button');tb.className='opp';const tt=()=>tb.textContent=`Trommer: ${trommer[på.tromme||0]} (trykk for å bytte)`;tt();tb.onclick=()=>{på.tromme=((på.tromme||0)+1)%4;tt();lagreBeat()};d.appendChild(tb);
+ ['Jazz','Fløyte','Piano','Synth','Klokker','Bass'].forEach(l=>{const b=document.createElement('button');b.className='opp';const t=()=>b.textContent=`${l}: ${+på[l]?'melodi '+(+på[l]):'av'}`;t();b.onclick=()=>{på[l]=((+på[l]||0)+1)%4;t();lagreBeat();};d.appendChild(b)});
+ d.insertAdjacentHTML('beforeend',`<p>Volum<input type="range" min="0" max="2" step=".1" value="${på.vol??1}" style="width:100%" oninput="på.vol=+this.value;if(buss)buss.gain.value=på.vol;lagreBeat()"></p>`);
+ const le=document.createElement('button');le.className='opp';const lt=()=>le.textContent=på.lydAv?'Lydeffekter: av':'Lydeffekter: på';lt();le.onclick=()=>{på.lydAv=!på.lydAv;lt();lagreBeat()};d.appendChild(le);
+ const m=document.createElement('button');m.className='opp';const t=()=>m.textContent=av?'Start musikken':'Stopp musikken';t();
+ m.onclick=e=>{e.stopPropagation();av=!av;på.av=av;lagreBeat();clearTimeout(spiller);spiller=0;musikk();t()};d.appendChild(m);
+}
+const temaer={'Grønn':[150,35,14],'Rød':[350,35,16],'Gul':[45,45,78],'Svart':[250,8,8],'Hvit':[220,20,92]};
+function tema(n){const t=temaer[n];if(!t)return;const [h,m,l]=t,r=document.documentElement.style;r.setProperty('--h',h);r.setProperty('--m',m+'%');r.setProperty('--bg',`hsl(${h} ${m}% ${l}%)`);r.setProperty('--ink',l>50?'#232333':'#f4f4f8');$('land').style.opacity=l>50?.35:.5;try{localStorage.tema=n}catch(e){}}
+try{tema(localStorage.tema)}catch(e){}
+function farger(K){Object.keys(temaer).forEach(n=>{const b=document.createElement('button');b.className='opp bred';b.style.cssText=`background:hsl(${temaer[n][0]} ${temaer[n][1]}% ${temaer[n][2]}%);color:${temaer[n][2]>50?'#222':'#fff'};border:2px solid currentColor`;b.textContent=n;b.onclick=()=>tema(n);K.appendChild(b)})}
+function oversikt(K,valgt){
+ const alt=Object.values(alle),har=l=>l.filter(c=>samling.has(c.navn)).length;
+ K.innerHTML=`<div class="bred">Du har ${har(alt)} av ${alt.length} kort</div><div class="bred fliser"></div><div class="bred fliser"></div>`;
+ const [,valg,liste]=K.children;
+ [...new Set(alt.map(c=>c.k))].forEach(k=>{const l=alt.filter(c=>c.k===k),b=document.createElement('button');b.className='opp';b.textContent=`${k} ${har(l)}/${l.length}`;if(k===valgt)b.style.outline='3px solid #22c55e';b.onclick=()=>oversikt(K,k);valg.appendChild(b)});
+ const sorter=document.createElement('div');sorter.className='bred fliser';liste.before(sorter);
+   alt.filter(c=>c.k===valgt).sort((a,b)=>a.t-b.t).forEach(c=>{const eier=samling.has(c.navn),b=document.createElement('button');b.className='flis'+(eier?'':' mangler')+(c.t>10?' gud':'')+(c.k==='Udødelige'?' udod':'')+(eier&&c.komb?' komb':'');if(eier)b.style.background=farge[c.t];if(eier&&c.t===6)b.style.color='#111';
+  b.innerHTML=`<b>${c.ikon}</b>${c.navn}<small>${c.k==='Udødelige'?'Udødelig':c.t>10?'Gud':'★'+(c.t+1)}</small>`;b.onclick=()=>{if(!eier)return;const d=kort(c.navn);d.classList.add('bred');liste.innerHTML='';const t=document.createElement('button');t.className='opp bred';t.textContent='Tilbake';t.onclick=()=>oversikt(K,valgt);liste.append(d,t)};liste.appendChild(b)});
+}
+function styrker(K){
+ const ik={Personer:'🧍',Mat:'🍎',Dyr:'🐾',Natur:'🌳',Ting:'🔧'},navn=Object.keys(ik),pos=i=>{const a=(i*72-90)*Math.PI/180;return[150+100*Math.cos(a),145+100*Math.sin(a)]};
+ let g='<defs><marker id="pil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a1f"/></marker></defs>';
+ navn.forEach((n,i)=>{const [x,y]=pos(i),[u,v]=pos((i+1)%5),p=t=>`${x+(u-x)*t} ${y+(v-y)*t}`;g+=`<path d="M${p(.3)}L${p(.7)}" stroke="#ff8a1f" stroke-width="5" marker-end="url(#pil)"/><circle cx="${x}" cy="${y}" r="31" fill="#fff" stroke="#ff8a1f" stroke-width="3"/><text x="${x}" y="${y}" text-anchor="middle" font-size="20">${ik[n]}</text><text x="${x}" y="${y+19}" text-anchor="middle" font-size="11" fill="#222">${n}</text>`});
+ K.innerHTML=`<div class="bred">Pilen peker på den man slår. Sterk mot = dobbel skade.<svg viewBox="0 0 300 290" width="100%">${g}</svg>${navn.map((n,i)=>`<p>${ik[n]} <b>${n}</b>: sterk mot ${slår[n].toLowerCase()}, svak mot ${navn[(i+4)%5].toLowerCase()}</p>`).join('')}<p>Alle andre møter gir vanlig skade. Kombinert, Historie og Guder har verken fordel eller ulempe.</p></div>`;
+}
+const priser=[1,1,2,2,3,4,5,7,9,12];
+function shop(K){
+ let d=null;try{d=JSON.parse(localStorage.shop||'null')}catch(e){}
+ if(window.shopData)d=window.shopData;
+ if(!d||Date.now()-d.tid>=600000){const valg=[];while(valg.length<6){const t=trekk(),l=Object.values(alle).filter(c=>c.t===t&&!c.komb&&!valg.includes(c.navn));if(l.length)valg.push(l[Math.random()*l.length|0].navn)}d={tid:Date.now(),kort:valg,solgt:[]}}
+ const lagre=()=>{window.shopData=d;try{localStorage.shop=JSON.stringify(d)}catch(e){}};lagre();
+ K.innerHTML='<div class="bred"></div>';const topp=K.firstChild;
+ const klokke=()=>{const s=Math.max(0,Math.ceil((d.tid+600000-Date.now())/1000));topp.textContent=`Nye varer om ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!topp.isConnected)return;if(s<1)shop(K);else setTimeout(klokke,1000)};klokke();
+ d.kort.forEach(n=>{if(!alle[n])return;const c=kort(n,!samling.has(n),1),pris=priser[alle[n].t],solgt=d.solgt.includes(n),b=document.createElement('button');b.className='opp';b.textContent=solgt?'Solgt':`Kjøp: ${pris} mynt${pris>1?'er':''}`;b.disabled=solgt||mynter<pris;
+  b.onclick=()=>{if(mynter<pris||d.solgt.includes(n))return;penger(-pris);d.solgt.push(n);lagre();gi(n);info();lyd(()=>klang(alle[n].t));const alt=d.solgt.length===d.kort.length;if(alt){penger(0,5);konfetti()}shop(K);if(alt)K.insertAdjacentHTML('afterbegin','<div class="gode bred">🎟️ Du kjøpte alt i butikken og får 5 tickets!</div>')};c.appendChild(b);K.appendChild(c)});
+}
+const quizbank=`Hvilken farge får du av blått og gult?|Grønn|Lilla|Oransje
+Hvor mange dager har et skuddår?|366|365|364
+Hvilket land kommer pizzaen fra?|Italia|Hellas|Frankrike
+Hva heter valutaen i Japan?|Yen|Yuan|Won
+Hvilket organ pumper blodet rundt?|Hjertet|Leveren|Lungene
+Hvor mange spillere har et håndballag på banen?|7|6|8
+Hva er hovedstaden i Spania?|Madrid|Barcelona|Sevilla
+Hvilken by kalles byen mellom de syv fjell?|Bergen|Tromsø|Ålesund
+Hva lager bier?|Honning|Sirup|Harpiks
+Hvor mange minutter er det i et døgn?|1440|1240|1640
+Hvilket instrument har svarte og hvite tangenter?|Piano|Harpe|Cello
+I hvilket land står pyramidene i Giza?|Egypt|Mexico|Peru
+Hva er frysepunktet for vann i Fahrenheit?|32|0|100
+Hvilket dyr er det høyeste på land?|Sjiraff|Elefant|Kamel
+Hvem skrev om Harry Potter?|J.K. Rowling|Roald Dahl|Astrid Lindgren
+Hvem skapte Pippi Langstrømpe?|Astrid Lindgren|Anne-Cath. Vestly|Tove Jansson
+Hva er det største organet i kroppen?|Huden|Leveren|Hjernen
+Hvilket verdensdel ligger Brasil i?|Sør-Amerika|Afrika|Asia
+Hvor mange ringer er det i OL-symbolet?|5|4|6
+Hva kalles en gruppe ulver?|Flokk|Stim|Sverm
+Hvilket tall er romertallet L?|50|100|500
+Hva er den nordligste av disse byene?|Hammerfest|Bodø|Trondheim
+Hvilken gass puster vi mest inn?|Nitrogen|Oksygen|Karbondioksid
+Hvor mange tenner har en voksen vanligvis, med visdomstenner?|32|28|36
+Hvem var Norges konge fra 1957 til 1991?|Olav V|Haakon VII|Harald V
+Hva feirer vi 17. mai?|Grunnlovsdagen|Unionsoppløsningen|Frigjøringen
+Hva heter Norges nasjonalfugl?|Fossekallen|Havørnen|Lundefuglen
+Hvilken by er kjent for Nidarosdomen?|Trondheim|Stavanger|Tromsø
+Hvor ligger Preikestolen?|Rogaland|Vestland|Telemark
+Hva heter Norges lengste fjord?|Sognefjorden|Hardangerfjorden|Oslofjorden
+Hvilken by er kjent for oljemuseet?|Stavanger|Kristiansand|Ålesund
+Hvor står Holmenkollbakken?|Oslo|Lillehammer|Trondheim
+Hvor ble vinter-OL holdt i 1994?|Lillehammer|Oslo|Albertville
+Hva er hovedingrediensen i guacamole?|Avokado|Erter|Agurk
+Hva lages tofu av?|Soyabønner|Ris|Melk
+Hva lages vanlig sjokolade av?|Kakaobønner|Kaffebønner|Vaniljestang
+Hvilket land kommer sushi fra?|Japan|Kina|Vietnam
+Hvilket krydder er dyrest per kilo?|Safran|Kanel|Pepper
+Hva får deigen til å heve?|Gjær|Salt|Olje
+Hvilken frukt tørkes til rosiner?|Drue|Plomme|Fiken
+Hva kalles en babykatt?|Kattunge|Valp|Kje
+Hva kalles ungen til en geit?|Kje|Lam|Føll
+Hva kalles ungen til en hest?|Føll|Kalv|Kje
+Hva spiser pandaen mest?|Bambus|Fisk|Frukt
+Hvilket dyr skifter farge for kamuflasje?|Kameleon|Salamander|Skilpadde
+Hvor lever pingviner naturlig mest?|Sørlige halvkule|Arktis|Grønland
+Hva puster fisk med?|Gjeller|Lunger|Finner
+Hva kalles en larve etter forvandlingen?|Sommerfugl|Bille|Maur
+Hvilket tre får kongler?|Gran|Bjørk|Eik
+Hva faller fra eiketrær?|Eikenøtter|Kastanjer|Kongler
+Hva kalles frosset regn i små kuler?|Hagl|Rim|Dugg
+Hva måler et termometer?|Temperatur|Trykk|Fuktighet
+Hva måler et barometer?|Lufttrykk|Vindfart|Nedbør
+Hva måles i desibel?|Lydnivå|Lysstyrke|Strøm
+Enheten for elektrisk strøm|Ampere|Volt|Watt
+Hva trekker en magnet til seg?|Jern|Tre|Glass
+Hvilken farge har en smaragd vanligvis?|Grønn|Rød|Blå
+Hvilken farge har en rubin?|Rød|Grønn|Gul
+Hvor mange farger har det norske flagget?|3|2|4
+Hvilket land har et lønneblad i flagget?|Canada|Sveits|Libanon
+Hvilket land har en rød sirkel på hvit bunn i flagget?|Japan|Kina|Tyrkia
+Hvor står Eiffeltårnet?|Paris|London|Roma
+Hvor står Colosseum?|Roma|Athen|Madrid
+Hvor står Big Ben?|London|Dublin|Edinburgh
+Hvor står Frihetsgudinnen?|New York|Washington|Boston
+Hvor ligger Taj Mahal?|India|Iran|Pakistan
+I hvilket land ligger Machu Picchu?|Peru|Chile|Mexico
+På hvilket kontinent lever kenguruer vilt?|Australia|Afrika|Asia
+Hva heter pengene i Storbritannia?|Pund|Euro|Dollar
+Hva heter pengene i USA?|Dollar|Pund|Peso
+Hvilket språk snakkes mest i Brasil?|Portugisisk|Spansk|Engelsk
+Hvor mange bokstaver har det norske alfabetet?|29|26|28
+Hva er det motsatte av nord?|Sør|Øst|Vest
+Hvor står sola opp?|I øst|I vest|I nord
+Hvor mange måneder har 31 dager?|7|6|8
+Hvilken måned har færrest dager?|Februar|April|November
+Hvor mange uker er det omtrent i et år?|52|48|56
+Hva er halvparten av 90?|45|40|50
+Hva er 25 prosent av 80?|20|25|16
+Hvor mange sider har en femkant?|5|6|4
+Hva heter en figur med 8 sider?|Oktagon|Pentagon|Heksagon
+Hvor mange meter er en kilometer?|1000|100|10000
+Hvor mange gram er et kilo?|1000|100|500
+Hva er romertallet X?|10|5|100
+Hvilken sport bruker puck?|Ishockey|Bandy|Curling
+Hvor mange poeng gir en seier i fotballserien?|3|2|1
+Hvor lang er en vanlig fotballkamp uten tillegg?|90 minutter|80 minutter|60 minutter
+I hvilken idrett er Johannes Høsflot Klæbo kjent?|Langrenn|Alpint|Skiskyting
+I hvilken sport er Magnus Carlsen kjent?|Sjakk|Golf|Tennis
+I hvilken idrett er Karsten Warholm kjent?|Friidrett|Sykling|Svømming
+Hvor mange strenger har en vanlig gitar?|6|4|5
+Hvilket instrument slår man på?|Tromme|Fløyte|Trompet
+Hva leder en dirigent?|Orkester|Fotballag|Fly
+Hvem skrev eventyret Den stygge andungen?|H.C. Andersen|Brødrene Grimm|Asbjørnsen
+Hvem samlet norske folkeeventyr med Moe?|Asbjørnsen|Wergeland|Ibsen
+Hva het Askeladdens brødre?|Per og Pål|Ole og Dole|Hans og Grete
+Hva mistet Askepott?|En sko|En hanske|En ring
+Hva vokser når Pinocchio lyver?|Nesen|Ørene|Håret
+Hvem er Rødhette redd for?|Ulven|Bjørnen|Reven
+Hvor mange dverger bor med Snøhvit?|7|6|8
+Hva er hovedstaden i Mongolia?|Ulan Bator|Astana|Tasjkent
+Hva er hovedstaden i Uruguay?|Montevideo|Asunción|La Paz
+I hvilket år stod slaget ved Stiklestad?|1030|1066|995
+I hvilket år falt Vestromerriket?|476|410|1453
+Hvilket grunnstoff har atomnummer 1?|Hydrogen|Helium|Litium
+Hvilket symbol har grunnstoffet wolfram?|W|Wo|Wf
+Hvem skrev Sult?|Knut Hamsun|Alexander Kielland|Jonas Lie
+Hvem malte Stjernenatt?|Vincent van Gogh|Claude Monet|Paul Cézanne
+Hva er 13 i andre?|169|156|196
+Hvor mange sider har en dodekaeder?|12|20|10
+Hvilket land har flest tidssoner med oversjøiske områder?|Frankrike|Russland|Kina
+Hva heter det lengste fjellområdet på land?|Andesfjellene|Himalaya|Rocky Mountains
+Hvilken planet roterer motsatt vei av de fleste?|Venus|Mars|Jupiter
+Hva studerer en ornitolog?|Fugler|Insekter|Fisker
+Hvilken vitamin lager huden i sollys?|D|C|A
+Hvem var Norges første kvinnelige statsminister?|Gro Harlem Brundtland|Anne Enger|Kaci Kullmann Five
+Hvilket sund skiller Europa og Afrika i vest?|Gibraltarstredet|Bosporos|Messinastredet
+Hvor mange bytes er en kibibyte?|1024|1000|512`.split('\n').map(r=>r.split('|'));
+let rette=0,igjen=[];
+function kunnskap(K,melding,vunnet){
+ if(!igjen.length)igjen=[...quizbank].sort(()=>Math.random()-.5);
+ const [q,riktig,...feil]=igjen[igjen.length-1];
+ K.innerHTML=`<div class="bred">${melding||'Svar riktig 5 ganger på rad og vinn 2 tickets og et kort på ★5 eller bedre. Gud: 2 % sjanse.'}</div>`;
+ if(vunnet){const c=kort(vunnet,true,1);c.classList.add('bred');K.appendChild(c)}
+ const d=document.createElement('div');d.className='bred';d.innerHTML=`<p>Riktige: ${rette} av 5</p><p>${q}</p>`;K.appendChild(d);
+ [riktig,...feil].sort(()=>Math.random()-.5).forEach(a=>{const b=document.createElement('button');b.className='opp';b.textContent=a;b.onclick=()=>{
+  if(!rette){if(stamina()<1){kunnskap(K,'Tom for stamina.');return}stamina(-1)}
+  igjen.pop();
+  if(a!==riktig){rette=0;lyd(()=>tone(150,0,.5));kunnskap(K,`Feil. Riktig svar var ${riktig}. Du starter på nytt.`);return}
+  if(++rette<5){lyd(()=>klang(1));kunnskap(K,'Riktig!');return}
+  rette=0;let r=Math.random()*100,t=11;for(const [niva,p] of [[4,38],[5,25],[6,17],[7,10],[8,5],[9,3]]){if((r-=p)<0){t=niva;break}}
+  const l=Object.values(alle).filter(c=>c.t===t&&!c.komb),n=l[Math.random()*l.length|0].navn;gi(n);penger(0,2);info();lyd(()=>klang(9));konfetti();kunnskap(K,'5 på rad! Du vant 2 tickets og:',n)};d.appendChild(b)});
+}
+let hvile={};try{hvile=JSON.parse(localStorage.hvile||'{}')}catch(e){}
+for(const n in hvile)hvile[n]=Math.min(hvile[n],Date.now()+1800000);try{localStorage.hvile=JSON.stringify(hvile)}catch(e){}
+let oppdrag=[];try{oppdrag=JSON.parse(localStorage.oppdrag||'[]')}catch(e){}
+const borte=n=>oppdrag.some(o=>o.n===n&&Date.now()<o.slutt);
+const turer=['🌲 Skogstur: 5 min, maks 10 mynter, 10 XP','🌊 Skattedykk: 10 min, maks 15 mynter, 20 XP','🏔️ Fjellekspedisjon: 15 min, maks 30 mynter, 30 XP'];
+function lagreOpp(){try{localStorage.oppdrag=JSON.stringify(oppdrag);localStorage.niv=JSON.stringify(niv)}catch(e){}}
+function giXP(n){const u=niv[n]||(niv[n]={n:1,xp:0,b:{}});if(u.n>=10)return 'Maks nivå';u.x=(u.x??u.xp*10)+10;u.xp=0;if(u.x<krav(u.n))return '+10 XP';
+ u.n++;u.x=0;const k=['skade','liv','dodge','blokk'][Math.random()*4|0],gr=tall(n)[k],pl=Math.ceil(k==='skade'||k==='liv'?gr*(.08+Math.random()**2*.5):2+Math.random()**2*15);u.b[k]=(u.b[k]||0)+pl;return `nivå ${u.n}! +${pl} ${k}`}
+function minsamling(K,sort){
+ K.innerHTML='<div class="bred fliser"></div>';const valg=K.firstChild;
+ const knapp=(t,f,aktiv)=>{const b=document.createElement('button');b.className='opp';b.textContent=t;b.onclick=f;if(aktiv)b.style.outline='3px solid #22c55e';valg.appendChild(b)};
+  [['t','⭐ Sjeldenhet'],['skade','⚔️ Mest skade'],['liv','❤️ Mest liv'],['dodge','💨 Mest dodge'],['blokk','🛡️ Mest blokk']].forEach(([k,t])=>knapp(t,()=>minsamling(K,k),k===sort));
+ const v=n=>sort==='t'?alle[n].t:tall(n)[sort];
+ [...samling].sort((a,b)=>v(b)-v(a)).forEach(n=>{const c=kort(n);if(borte(n))c.insertAdjacentHTML('beforeend','<small>🧭 På oppdrag</small>');c.classList.add('velg');c.onclick=()=>snu(c,n);K.appendChild(c)});
+ if(!samling.size)K.insertAdjacentHTML('beforeend','<div class="bred">Åpne en pakke for å få kort.</div>');
+}
+function oppdragsside(K,melding){
+ K.innerHTML=`<div class="bred">${melding||'Send opptil 3 kort på oppdrag. Hvert koster 1 stamina. De finner mynter og får XP, men kan ikke kjempe imens.'}</div>`;
+ const boks=()=>{const d=document.createElement('div');d.className='bred';K.appendChild(d);return d},knapp=(t,f,el)=>{const b=document.createElement('button');b.className='opp';b.textContent=t;b.onclick=f;el.appendChild(b);return b};
+ 
+ turer.forEach((tur,i)=>{const d=boks(),o=oppdrag.find(x=>x.i===i);d.innerHTML=`<p><b>${tur}</b></p>`;
+  if(!o){knapp('Velg kort',()=>{K.innerHTML='';knapp('Tilbake',()=>oppdragsside(K),boks());
+    {const trett=[...samling].filter(n=>hvile[n]>Date.now());if(trett.length)K.insertAdjacentHTML('beforeend',`<div class="bred gode">😴 Hviler: ${trett.map(n=>`${n} (${Math.ceil((hvile[n]-Date.now())/60000)} min)`).join(', ')}</div>`)}
+    sorterListe(K,[...samling].filter(n=>!(hvile[n]>Date.now())&&!skadd(n)&&!oppdrag.some(x=>x.n===n)),n=>{const c=kort(n);c.classList.add('velg');c.onclick=()=>{if(stamina()<1){oppdragsside(K,'Tom for stamina.');return}stamina(-1);oppdrag.push({i,n,slutt:Date.now()+(i+1)*300000});lagreOpp();oppdragsside(K)};return c})},d);return}
+  const p=document.createElement('p');d.appendChild(p);
+  const b=knapp('Hent belønning',()=>{if(Date.now()<o.slutt||!oppdrag.includes(o))return;
+    if(oppdrag.filter(x=>Date.now()>=x.slutt).length===3){oppdrag.forEach(x=>x.gull=1);lyd(()=>[523,659,784,1047,1319,1568].forEach((f,j)=>tone(f,j*.09,.9)))}
+    const t=alle[o.n].t,mynt=(o.gull?2:1)*Math.round([10,15,30][o.i]*(.3+.7*Math.min(t,11)/11*(.7+Math.random()*.3)));
+    oppdrag=oppdrag.filter(x=>x!==o);hvile[o.n]=o.slutt+1800000;try{localStorage.hvile=JSON.stringify(hvile)}catch(e){}const xp=samling.has(o.n)?Array.from({length:(o.i+1)*(o.gull?2:1)},()=>giXP(o.n)).pop():'';const q=stat[o.n]||(stat[o.n]={d:0,o:0});q.o++;lagreStat();lagreOpp();penger(mynt);lyd(()=>klang(3));oppdragsside(K,`${o.n} fant ${mynt} mynter! ${xp}`)},d);
+  const klokke=()=>{const sek=Math.max(0,Math.ceil((o.slutt-Date.now())/1000));b.disabled=sek>0;p.textContent=sek?`${o.n} er ute. Ferdig om ${Math.floor(sek/60)}:${String(sek%60).padStart(2,'0')}`:`${o.n} er tilbake!`;if(sek)setTimeout(()=>{if(p.isConnected)klokke()},1000)};klokke();
+ });
+}
+let stat={};try{stat=JSON.parse(localStorage.stat||'{}')}catch(e){}
+function lagreStat(){try{localStorage.stat=JSON.stringify(stat)}catch(e){}}
+function snu(c,n){
+ if(c.animate)c.animate([{transform:'rotateY(90deg)'},{transform:'none'}],300);
+ if(c.forside!==undefined){c.innerHTML=c.forside;delete c.forside;return}
+ c.forside=c.innerHTML;const a=alle[n],t=tall(n),q=stat[n]||{d:0,o:0};
+ const om={Dyr:'et dyr som kjemper med klør og instinkt',Ting:'en gjenstand med egne triks',Mat:'mat som gir krefter',Personer:'et menneske med spesielle evner',Natur:'en del av naturens krefter',Kombinert:'skapt ved å slå sammen to kort',Historie:'et gjennombrudd som endret verden',Guder:'en gud fra gamle myter','Udødelige':'en historisk person vi fortsatt snakker om'}[a.k];
+ c.innerHTML=`<strong>${n}</strong><p>⚔️ ${t.skade} ❤️ ${t.liv}<br>💨 ${t.dodge} % 🛡️ ${t.blokk} %</p><p>Felt i arena: ${q.d}<br>Oppdrag: ${q.o}</p><small>${tekst[n]||n+' er '+om+'.'}</small>`;
+}
+function bytte(K,melding){
+ K.innerHTML=`<div class="bred">${melding||'Bytt kort med samme sjeldenhet mot 1 kort ett hakk høyere. Jo sjeldnere, jo dyrere. Like kopier brukes først.'}</div>`;
+ for(let t=0;t<9;t++){
+  const pool=[];[...samling].filter(n=>alle[n].t===t&&!bunad[n]&&!oppdrag.some(o=>o.n===n)).sort((a,b)=>(antall[b]||1)-(antall[a]||1)).forEach(n=>{for(let i=antall[n]||1;i>1;i--)pool.unshift(n);pool.push(n)});
+  if(!pool.length)continue;
+  const pris=[3,3,4,4,5,6,7,8,9][t],gitt=pool.slice(0,pris),b=document.createElement('button');b.className='opp bred';b.style.cssText=`background:${farge[t]};color:${t===6?'#111':'#fff'}`;
+  b.textContent=`★${t+1} → ★${t+2}: ${pool.length<pris?pool.length+' av '+pris:pris+' kort'}`;b.disabled=pool.length<pris;let sikker=false;
+  b.onclick=()=>{if(!sikker){sikker=true;b.textContent='Trykk igjen for å bytte: '+gitt.join(', ');return}
+   const mulige=Object.values(alle).filter(c=>c.t===t+1&&!c.komb),ny=mulige[Math.random()*mulige.length|0].navn;
+   gitt.forEach(n=>{antall[n]=(antall[n]||1)-1;if(antall[n]<1){delete antall[n];samling.delete(n)}});
+   gi(ny);info();lyd(()=>klang(t+1));konfetti();bytte(K,`Du fikk ${ny}!`);K.firstChild.appendChild(kort(ny))};
+  K.appendChild(b);
+ }
+}
+function lagreBeat(){try{localStorage.beat=JSON.stringify(på)}catch(e){}}
+document.addEventListener('click',()=>musikk());
+let sta={v:15,t:Date.now()};try{sta=JSON.parse(localStorage.sta)||sta}catch(e){}
+function stamina(d=0){
+ const nå=Date.now(),n=Math.floor((nå-sta.t)/180000);
+ if(n>0){sta.v=Math.min(20+buff.stam,sta.v+n);sta.t+=n*180000}
+ if(sta.v>=20+buff.stam)sta.t=nå;
+ sta.v=Math.max(0,Math.min(20+buff.stam,sta.v+d));
+ try{localStorage.sta=JSON.stringify(sta)}catch(e){}
+ const sek=Math.ceil((sta.t+180000-nå)/1000);
+ $('stam').textContent=`⚡ Stamina ${sta.v}/${20+buff.stam}`+(sta.v<20+buff.stam?`, +1 om ${sek} s`:'');
+ return sta.v;
+}
+setInterval(()=>stamina(),1000);setTimeout(()=>stamina(),0);
+function saldo(){$('mynter').textContent=`🪙 ${mynter} mynter, 🎟️ ${kobber} tickets`}
+function penger(n,k=0){mynter+=n;kobber+=k;saldo();try{localStorage.mynter=mynter;localStorage.kobber=kobber}catch(e){}}
+function hjul(K){
+ const premier=[10,1,5,'🃏','❓',2,'⚡1'],d=document.createElement('div');d.className='bred';
+ d.innerHTML='▼<div id="hjul">'+premier.map((p,i)=>`<span style="transform:rotate(${(i+.5)*360/7}deg)">${p}</span>`).join('')+'</div><button class="opp">Spinn</button><p></p>';
+ K.appendChild(d);const w=d.querySelector('#hjul'),b=d.querySelector('button'),t=d.querySelector('p');w.style.transform=`rotate(${vinkel}deg)`;
+ t.textContent='1 ticket per spinn. 🃏 er et sjeldent kort, ❓ er quiz om et ultrasjeldent kort.';
+ b.onclick=()=>{
+  if(snurrer)return;if(kobber<1&&!buff.spinn){t.textContent='Tom for tickets. Vinn i arenaen!';return}
+  snurrer=true;
+  const r=Math.random(),i=r<.05?0:r<.17?2:r<.29?3:r<.41?5:r<.56?6:r<.86?1:4;
+  vinkel+=1800+((360-(i+.5)*360/7-vinkel%360)+360)%360;w.style.transform=`rotate(${vinkel}deg)`;
+  let premie=premier[i],navn;
+  if(premie==='🃏'){const l=Object.values(alle).filter(c=>!c.komb&&c.t>=2&&c.t<=4);navn=l[Math.random()*l.length|0].navn;gi(navn);penger(0,-1)}else penger(typeof premie==='number'?premie:0,-1);
+  $('mynter').textContent='🪙 …';
+  lyd(()=>{let x=0;for(let j=0;j<22;j++){tone(900,x,.04,'square');x+=.05+j*j*.0004}});
+  setTimeout(()=>{snurrer=false;saldo();info();lyd(()=>klang(navn?5:2));konfetti();
+   t.textContent=navn?'Du vant et sjeldent kort!':premie==='⚡1'?'Du vant 1 stamina!':`Du vant ${premie} mynter!`;
+   if(premie==='⚡1'){if(stamina()>=20+buff.stam){penger(3);t.textContent='Full stamina, du får 3 mynter i stedet!'}else stamina(1)}
+   if(premie==='❓'){t.textContent='Svar riktig og vinn et ultrasjeldent kort!';if(d.isConnected)quiz(K)}
+   if(navn&&d.isConnected){const c=kort(navn,true,1);c.classList.add('bred');K.appendChild(c)}},3100);
+ };
+}
+const spm=[...`Hva er hovedstaden i Canada?|Ottawa|Toronto|Montreal
+Hva er hovedstaden i Tyrkia?|Ankara|Istanbul|Izmir
+Hvilket grunnstoff har symbolet Au?|Gull|Sølv|Aluminium
+Hvilket grunnstoff har symbolet K?|Kalium|Kalsium|Krypton
+Hvilken planet har flest kjente måner?|Saturn|Jupiter|Uranus
+Hvor mange hjerter har en blekksprut?|3|2|4
+Hvilket år ble Grunnloven skrevet?|1814|1905|1884
+Hvem malte Skrik?|Edvard Munch|Christian Krohg|Harriet Backer
+Hvem skrev Et dukkehjem?|Henrik Ibsen|Bjørnstjerne Bjørnson|Knut Hamsun
+Hva er Norges største innsjø?|Mjøsa|Femunden|Røssvatnet
+Hva er verdens minste land?|Vatikanstaten|Monaco|San Marino
+Hvilket land har flest innbyggere?|India|Kina|USA
+Hva er det hardeste naturlige mineralet?|Diamant|Kvarts|Korund
+Hvor mange bein har et voksent menneske?|206|186|226
+Hva er kvadratroten av 144?|12|14|16
+Hva er 17 ganger 6?|102|96|112
+Hvem var den første på månen?|Neil Armstrong|Buzz Aldrin|Juri Gagarin
+Hvem var den første i verdensrommet?|Juri Gagarin|Neil Armstrong|John Glenn
+Hvem nådde Sørpolen først?|Roald Amundsen|Robert Scott|Fridtjof Nansen
+Hvilket hav er størst?|Stillehavet|Atlanterhavet|Indiahavet
+Hvilken gass tar planter opp?|Karbondioksid|Oksygen|Nitrogen
+Når sluttet andre verdenskrig?|1945|1944|1946
+Hva heter Tors hammer?|Mjølner|Gungne|Gram
+Hvem er havets gud i gresk mytologi?|Poseidon|Hades|Apollon
+Hva er hovedstaden i New Zealand?|Wellington|Auckland|Christchurch
+Hvor mange sider har en heksagon?|6|5|8
+Hvilket organ lager insulin?|Bukspyttkjertelen|Leveren|Nyrene
+Hva er lysets fart omtrent?|300 000 km/s|150 000 km/s|30 000 km/s
+Hvilken elv renner gjennom London?|Themsen|Seinen|Donau
+Hvor mange strenger har en fiolin?|4|5|6
+Hovedstad i Sverige|Stockholm|Göteborg|Malmö
+Hovedstad i Danmark|København|Aarhus|Odense
+Hovedstad i Finland|Helsingfors|Tampere|Åbo
+Hovedstad i Island|Reykjavík|Akureyri|Tórshavn
+Hovedstad i Portugal|Lisboa|Porto|Faro
+Hovedstad i Hellas|Athen|Sparta|Thessaloniki
+Hovedstad i Polen|Warszawa|Kraków|Gdańsk
+Hovedstad i Østerrike|Wien|Salzburg|Graz
+Hovedstad i Sveits|Bern|Zürich|Genève
+Hovedstad i Marokko|Rabat|Casablanca|Marrakech
+Hovedstad i Brasil|Brasília|Rio de Janeiro|São Paulo
+Hovedstad i Argentina|Buenos Aires|Córdoba|Santiago
+Hovedstad i Peru|Lima|Cusco|Quito
+Hovedstad i Kenya|Nairobi|Mombasa|Kampala
+Hovedstad i Sør-Korea|Seoul|Busan|Pyongyang
+Hovedstad i Thailand|Bangkok|Phuket|Hanoi
+Symbolet Ag står for|Sølv|Gull|Argon
+Symbolet Na står for|Natrium|Nitrogen|Neon
+Symbolet Pb står for|Bly|Platina|Fosfor
+Symbolet Cu står for|Kobber|Kobolt|Krom
+Symbolet Sn står for|Tinn|Svovel|Silisium
+Kjemisk formel for vann|H2O|CO2|O2
+Antall planeter i solsystemet|8|9|7
+Den største planeten|Jupiter|Saturn|Neptun
+Den røde planeten|Mars|Venus|Merkur
+Nærmeste stjerne til jorda|Sola|Sirius|Polarstjernen
+Antall kromosomer i en vanlig menneskecelle|46|23|48
+Kroppens lengste bein|Lårbeinet|Skinnebeinet|Overarmsbeinet
+Celledelen som lager energi|Mitokondriet|Cellekjernen|Ribosomet
+Et pattedyr som kan fly|Flaggermus|Flygefisk|Struts
+Det raskeste landdyret|Gepard|Løve|Antilope
+Antall bein på et insekt|6|8|10
+Verdens største øy|Grønland|Ny-Guinea|Borneo
+Verdens høyeste fjell over havet|Mount Everest|K2|Kilimanjaro
+Verdens største varme ørken|Sahara|Gobi|Kalahari
+Verdens dypeste havgrop|Marianergropen|Tongagropen|Javagropen
+Elven gjennom Paris|Seinen|Loire|Rhinen
+Landet formet som en støvel|Italia|Chile|Portugal
+Året Norge ble selvstendig fra Sverige|1905|1814|1920
+Året Titanic sank|1912|1905|1923
+Året første menneske gikk på månen|1969|1959|1972
+Året andre verdenskrig startet|1939|1914|1941
+Malte Mona Lisa|Leonardo da Vinci|Michelangelo|Rafael
+Skrev Romeo og Julie|Shakespeare|Dickens|Molière
+Komponerte Peer Gynt-musikken|Edvard Grieg|Ole Bull|Johan Halvorsen
+Formulerte relativitetsteorien|Einstein|Newton|Bohr
+Oppdaget penicillin|Alexander Fleming|Louis Pasteur|Marie Curie
+Kvadratet av 15|225|215|255
+En fjerdedel av 200|50|40|25
+7 ganger 8|56|54|64
+Grader i en trekant til sammen|180|360|90
+Antall sekunder i en time|3600|360|6000
+Det minste primtallet|2|1|3
+Antall år i et tiår|10|100|12
+Antall kort i en vanlig kortstokk uten jokere|52|48|54
+Antall ruter på et sjakkbrett|64|81|49
+Brikken som går i L-form|Springeren|Løperen|Tårnet
+Antall spillere på et volleyballag på banen|6|5|7
+Sporten med Wimbledon-turneringen|Tennis|Golf|Cricket
+Antall hull på en full golfbane|18|12|20`.split('\n').map(r=>r.split('|')),['Hva er hovedstaden i Australia?','Canberra','Sydney','Melbourne'],['Hvilken planet er nærmest sola?','Merkur','Venus','Mars'],['Hva er Norges høyeste fjell?','Galdhøpiggen','Glittertind','Snøhetta'],['Hvem vant det første fotball-VM i 1930?','Uruguay','Brasil','Italia'],['Hva er det største dyret i verden?','Blåhval','Elefant','Sjiraff'],['Hva er det kjemiske symbolet for jern?','Fe','Je','Ir'],['Når falt Berlinmuren?','1989','1991','1985'],['Hvor mange bein har en edderkopp?','8','6','10'],['Hva er Norges lengste elv?','Glomma','Tana','Numedalslågen'],['Hvor mange spillere har et fotballag på banen?','11','10','12']];
+function quiz(K){
+ const [q,riktig,...feil]=(window.ko&&window.ko.length?window.ko:(window.ko=[...spm].sort(()=>Math.random()-.5))).pop(),d=document.createElement('div');d.className='bred';d.textContent=q;K.appendChild(d);
+ [riktig,...feil].sort(()=>Math.random()-.5).forEach(a=>{const b=document.createElement('button');b.className='opp';b.textContent=a;b.onclick=()=>{
+  if(a!==riktig){d.textContent=`Feil. Riktig svar var ${riktig}.`;lyd(()=>tone(120,0,.6,'sawtooth'));return}
+  const l=['Drage','Rakett','Haaland','Kongekrone','Nordlys','Planet','Føniks','UFO','Komet','Tryllestav'],n=l[Math.random()*l.length|0],c=kort(n,!samling.has(n),1);
+  gi(n);info();d.textContent='Riktig! Ultrasjeldent kort:';d.appendChild(c);lyd(()=>klang(9));konfetti()};d.appendChild(b)});
+ d.scrollIntoView();
+}
+const krav=n=>n<9?n*10:100;
+function kort(navn,ny,base){
+ const c=alle[navn],m=c.komb?1.6:1,h=[...navn].reduce((q,z)=>q+z.charCodeAt(0),0)%10,d=document.createElement('div');
+ const st=tall(navn,base),lv=!base&&niv[navn]?niv[navn].n:1;
+ d.className='k'+(c.komb?' komb':'');d.style.background=farge[c.t];if(c.t===6)d.classList.add('hvit');
+ d.innerHTML=`<div class="kat">${c.k}<small> nr. ${Object.keys(alle).indexOf(navn)+1}</small></div><strong>${navn}</strong>${art(c)}<small>${c.t>10?'⚜️':'★ '+(c.t+1)+(c.t<10?'/10':'')} ${c.k==='Udødelige'?'Udødelig':tier[c.t]}</small><div class="bar"><u style="width:${Math.min(100,(c.t+1)*10)}%"></u></div><div class="st"><i>⚔️ ${st.skade}</i><i>❤️ ${st.liv}</i><i>💨 ${st.dodge} %</i><i>🛡️ ${st.blokk} %</i></div>${lv>1?`<small>⬆️ Nivå ${lv}</small>`:''}${ny?'<small>Ny!</small>':''}`;
+ if(c.k==='Guder')d.classList.add('gud','sol');if(c.k==='Udødelige')d.classList.add('gud','royk');
+ if(lv>1){d.classList.add('opplevd');d.style.borderColor=lv<4?'#cd7f32':lv<7?'#e5e7eb':'#ffd700';d.style.boxShadow=`0 0 ${lv*4}px ${lv<4?'#cd7f32':lv<7?'#fff':'#ffd700'},inset 0 0 ${lv*5}px #fff8`;d.insertAdjacentHTML('afterbegin',`<span class="lv">NIVÅ ${lv}</span>`)}
+ if(!base&&samling.has(navn)){const u=niv[navn],x=u?u.x??u.xp*10:0;d.insertAdjacentHTML('beforeend',`<small>XP ${lv<10?x+'/'+krav(lv):'maks'}, antall ${antall[navn]||1}</small>`);if(bunad[navn]){d.querySelector('strong').textContent='✦ Ultra '+navn}}
+ return d;
+}
+let antall={},bunad={};try{antall=JSON.parse(localStorage.antall||'{}');bunad=JSON.parse(localStorage.bunad||'{}')}catch(e){}
+let fatt={};try{fatt=JSON.parse(localStorage.fatt||'{}')}catch(e){}
+function gi(n){fatt[n]=Date.now();try{localStorage.fatt=JSON.stringify(fatt)}catch(e){}antall[n]=(antall[n]||(samling.has(n)?1:0))+1;samling.add(n);try{localStorage.antall=JSON.stringify(antall)}catch(e){}lagre()}
+samling=new Set([...samling].filter(n=>alle[n]));
+'Vaskehjelp,Budbringer,Gartner,Elektriker,Tømrer,Journalist,Arkitekt,Kirurg,Nabogutt,Elev,Snekker,Sykepleier,Dommer,Strateg,Vismann,Professor,Ingeniør,Tannlege,Ambassadør,Admiral,Komponist,Dirigent,Bibliotekar,Turist,Syklist,Nyfødt,Klovn,Brytermester,Postmann,Rørlegger,Sovende vaktmester,Svigermor,Skiløper,Surfer,Ballettdanser,Tryllekunstner,Bueskytter,Mestersmed,Legende'.split(',').forEach(n=>{if(!oppskrifter.some(o=>o.a===n||o.b===n))delete alle[n]});
+samling=new Set([...samling].filter(n=>alle[n]));
+[['Haaland','Ødegaard','⚽','Drømmeduoen'],['Cristiano Ronaldo','Lionel Messi','🏆','De to største'],['Pelé','Maradona','🏆','Evige tiere'],['Drage','Tor','🐉','Tordendragen'],['Odin','Zevs','⚡','Himmelherskerne'],['Albert Einstein','Nikola Tesla','🧠','Supergeniene'],['Leonidas','Spartacus','🛡️','Ukuelige krigere'],['Taylor Swift','Beyoncé','🎤','Popdronningene'],['Magnus Carlsen','Datamaskinen','♟️','Sjakkmaskinen'],['Føniks','Drage','🔥','Ildherskeren'],['Klæbo','Marit Bjørgen','🥇','Skikongeparet'],['Kraken','Megalodon','🌊','Havets mareritt']]
+.forEach(([a,b,ikon,navn])=>{if(a==='Klæbo')a='Johannes Høsflot Klæbo';if(a==='Lionel Messi')a='Messi';if(b==='Lionel Messi')b='Messi';if(alle[a]&&alle[b]&&!alle[navn]){alle[navn]={navn,ikon,k:'Kombinert',komb:1,op:1,t:Math.min(Math.max(alle[a].t,alle[b].t)+1,10)};oppskrifter.push({a,b,navn})}});
+function sjanser(K){
+ const E=['Vanlig (1)','Sølv (10)','Gull (20)'],N=[1,2,4],G=[.008,.024,.048],sum=l=>l.reduce((a,b)=>a+b,0);
+ const kort1=(e,t)=>(1-G[e])*((sum(vekt.slice(0,t+1))/100)**N[e]-(sum(vekt.slice(0,t))/100)**N[e]);
+ const eske=p=>.9*(1-(1-p)**4)+.1*(1-(1-p)**3),pst=p=>(p*100<.1&&p>0?'<0,1':(p*100).toFixed(1).replace('.',','))+' %';
+ const tabell=(tittel,hode,rader)=>`<h3>${tittel}</h3><table><tr>${hode.map(h=>`<th>${h}</th>`).join('')}</tr>${rader.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ const minst=t=>E.map((_,e)=>pst(eske(sum(vekt.map((_,i)=>i>=t?kort1(e,i):0))+G[e])));
+ K.innerHTML='<div class="bred sjanse">'+
+ tabell('Minst ett i esken',['','Vanlig','Sølv','Gull'],[['★6 eller bedre',...minst(5)],['★8 eller bedre',...minst(7)],['★9 eller bedre',...minst(8)],['★10',...minst(9)],['Gud / Udødelig',...G.map(g=>pst(eske(g)))],['Handelsmannen','10 %','10 %','10 %']])+
+ tabell('Hvert enkelt kort',['','Vanlig','Sølv','Gull'],[...vekt.map((_,t)=>['★'+(t+1)+' '+tier[t],...E.map((_,e)=>pst(kort1(e,t)))]),['Gud / Udødelig',...G.map(pst)]])+
+ tabell('Lykkehjulet (1 ticket)',['Premie','Sjanse'],[['10 mynter','5 %'],['5 mynter','12 %'],['2 mynter','12 %'],['1 mynt','30 %'],['⚡ 1 stamina','15 %'],['🃏 Sjeldent kort','12 %'],['❓ Quizkort','14 %']])+
+ tabell('Quiz: 5 på rad',['Kort','Sjanse'],[['★5','38 %'],['★6','25 %'],['★7','17 %'],['★8','10 %'],['★9','5 %'],['★10','3 %'],['Gud / Udødelig','2 %']])+
+ tabell('Arena',['Hendelse','Sjanse'],[['Kritisk treff (1,5x)','12 %'],['Fienden lader kraftslag','30 %']])+'</div>';
+}
+let buff={god:0,alle:0,spinn:0,x2:0,stam:0,rabatt:0};try{Object.assign(buff,JSON.parse(localStorage.buff||'{}'))}catch(e){}
+const lagreBuff=()=>{try{localStorage.buff=JSON.stringify(buff)}catch(e){}};
+function lagre(){try{localStorage.pakker=JSON.stringify({s:[...samling],p:pakker})}catch(e){}}
+function info(){$('info').textContent=`Pakker åpnet: ${pakker}. Kort i samlingen: ${samling.size} av ${Object.keys(alle).length}`}
+function meny(v){
+ $('pakke').hidden=$('esker').hidden=v!=='aapne';const K=$('kort');K.innerHTML='';if(v==='arena')arena(K);if(v==='aapne')visEsker();if(v==='hjul')hjul(K);if(v==='dj')dj(K);if(v==='farge')farger(K);if(v==='bytte')bytte(K);if(v==='alle')oversikt(K,'Dyr');if(v==='styrke')styrker(K);if(v==='sjanse')sjanser(K);if(v==='opp')oppdragsside(K);if(v==='shop')shop(K);if(v==='kunnskap')kunnskap(K);
+  if(v==='samling')minsamling(K,'t');
+ if(v==='kombiner')komb(K);
+}
+function komb(K,mappe){
+ K.innerHTML='';const boks=document.createElement('div');boks.className='bred';K.appendChild(boks);
+ const knapp=(t,f)=>{const b=document.createElement('button');b.className='opp';b.textContent=t;b.onclick=f;boks.appendChild(b)};
+ knapp(mappe?'Tilbake til nye':'📁 Mappe: laget',()=>komb(K,!mappe));
+ if(!mappe)knapp('📖 Alle kombinasjoner',()=>{komb(K,true);const b=K.firstChild;K.innerHTML='';K.appendChild(b);const har=n=>(samling.has(n)?'✅ ':'❌ ')+n;
+  b.insertAdjacentHTML('beforeend',''+oppskrifter.map(o=>`<p>${har(o.a)} + ${har(o.b)}<br>= ${o.navn}${samling.has(o.navn)?' (laget)':''}</p>`).join(''))});
+ if(!mappe){  [...samling].filter(n=>antall[n]>1&&antall[n]<4&&!bunad[n]).forEach(n=>boks.insertAdjacentHTML('beforeend',`<p>${n}: ${antall[n]} av 4 like</p>`))}
+ if(mappe){[...oppskrifter.map(o=>o.navn).filter(n=>samling.has(n)),...Object.keys(bunad)].forEach(n=>K.appendChild(kort(n)));return}
+ const ferdig=n=>{info();komb(K);$('kort').prepend(kort(n));scrollTo(0,0);lyd(()=>klang(9));konfetti()};
+ oppskrifter.filter(o=>samling.has(o.a)&&samling.has(o.b)&&!samling.has(o.navn)).forEach(o=>knapp(`${o.a} + ${o.b} = ${o.navn}`,()=>{gi(o.navn);ferdig(o.navn)}));
+ const lagreU=n=>{try{localStorage.bunad=JSON.stringify(bunad);localStorage.antall=JSON.stringify(antall)}catch(e){}ferdig(n)};
+ [...samling].forEach(n=>{const u=+bunad[n]||0,a=antall[n]||1;if(u>=10)return;
+  if(u<5&&a>=(u?5:4))knapp(`4 × ${n} = Ultra (${u+1} av 5)`,()=>{antall[n]=a-(u?4:3);bunad[n]=u+1;lagreU(n)});
+  else if(u&&u<5)boks.insertAdjacentHTML('beforeend',`<p>Ultra ${n}: ${u} av 5. Kopier til neste: ${a-1} av 4</p>`);
+  if(u===5)knapp(`5 × Ultra ${n} = Ultra Crazy`,()=>{bunad[n]=10;lagreU(n)})});
+ if(boks.querySelectorAll('button').length<3)boks.append('Ingen nye kombinasjoner ennå. Samle flere kort.');
+}
+function konfetti(){for(let i=0;i<24;i++){const e=document.createElement('span');e.className='kon';e.textContent=['✨','🎉','⭐','💥'][i%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>meny(b.dataset.v));
+function tone(f,t,l,type='sine',v=.12,ut=ac.destination){
+ if(ut===ac.destination&&på.lydAv)return;
+ const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter(),s=ac.currentTime+t;
+ o.type=type==='sine'?'sine':'triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=1800;
+ g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(v,s+Math.min(.03,l/3));g.gain.exponentialRampToValueAtTime(.001,s+l);
+ o.connect(lp).connect(g).connect(ut);o.start(s);o.stop(s+l);
+}
+function klang(best){
+ [523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,1));
+ if(best>=4)[1568,2093,2637].forEach((f,i)=>tone(f,.45+i*.12,1.4,'sine'));
+ if(best>=7)[262,330,392,523].forEach(f=>tone(f,.85,2,'sawtooth'));
+}
+function trekk(){let r=Math.random()*100,i=0;while(i<9&&(r-=vekt[i])>=0)i++;return i}
+function aapne(p){
+ const nav=document.querySelectorAll('nav button');
+ const pris=[1,10,20-buff.rabatt][esk];
+ if(p.dataset.opptatt)return;if(mynter<pris){$('kort').textContent='Tom for mynter. Spinn hjulet!';return}
+ penger(-pris);
+ p.dataset.opptatt=1;$('esker').querySelectorAll('button').forEach(x=>x.disabled=true);nav.forEach(x=>x.disabled=true);$('kort').innerHTML='';p.classList.add('rist');
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();tone(110,0,.7,'square')}catch(e){}
+ setTimeout(()=>p.classList.replace('rist','sprekk'),750);
+ setTimeout(()=>{
+  $('esker').innerHTML='';
+  let best=0;
+  Object.values(kat).map((l,i)=>[l,i,Math.random()]).sort((a,b)=>a[2]-b[2]).slice(0,4).forEach(([liste,kn0],n)=>{
+   const t=Math.max(...Array.from({length:[1,2,4][esk]},trekk),buff.god&&!n?(buff.god=0,lagreBuff(),6):0),kn=Object.keys(kat)[kn0],m=[liste.split(',')[t].replace(/^[^A-ZÆØÅa-z]+/,''),...Object.values(alle).filter(c=>c.ekstra&&c.k===kn&&c.t===t).map(c=>c.navn)],rett=m.filter(x=>alle[x]?.t===t),vanlig=(rett.length?rett:m)[Math.random()*(rett.length||m.length)|0],navn=Math.random()<.008*[1,3,6][esk]?guder[Math.random()*guder.length|0]:vanlig;best=Math.max(best,t);
+   const d=kort(navn,!samling.has(navn),1);d.dataset.t=alle[navn].t;d.dataset.n=navn;d.style.animationDelay=n*.25+'s';d.classList.add('velg');
+   const o=!samling.has(navn)&&oppskrifter.find(o=>!samling.has(o.navn)&&((o.a===navn&&samling.has(o.b))||(o.b===navn&&samling.has(o.a))));
+   if(!bunad[navn]&&samling.has(navn)&&(antall[navn]||1)===3)d.insertAdjacentHTML('beforeend','<small style="background:#8b1020;color:#ffe066;border-radius:4px">✦ Du har 3 av 4! Velg for å få 4 like</small>');
+   if(o)d.insertAdjacentHTML('beforeend',`<small style="background:#000a;color:#ffe066;border-radius:4px">🧩 Gir ${o.navn}</small>`);d.onclick=()=>{gi(navn);info();$('kort').innerHTML='';const v=kort(navn,false,1);v.classList.add('bred');$('kort').appendChild(v);nyKnapp()};$('kort').appendChild(d);
+  });
+  $('kort').insertAdjacentHTML('afterbegin','<div class="bred">Trykk på ett kort for å beholde det</div>');
+  if(Math.random()<.1){const h=document.createElement('div');h.className='k velg';h.style.background='#5b3a1a';h.innerHTML='<strong>Handelsmannen</strong><b>🧙‍♂️</b><small>Se hva han selger</small>';h.onclick=()=>{$('kort').innerHTML='';visEsker();esk?boder($('kort'),esk):butikk($('kort'))};$('kort').lastChild.replaceWith(h)}
+  pakker++;lagre();info();const kortene=[...$('kort').querySelectorAll('.velg')];
+  kortene.forEach(k=>k.classList.add('skjult'));
+  if(buff.alle>0){buff.alle--;lagreBuff();kortene.forEach(k=>{if(k.dataset.n){gi(k.dataset.n);k.onclick=null}});info();nyKnapp();$('kort').insertAdjacentHTML('afterbegin',`<div class="bred gode">🎁 Du fikk alle kortene! ${buff.alle} ${buff.alle===1?'eske':'esker'} igjen med denne goden.</div>`)}
+  kortene.forEach((k,i)=>setTimeout(()=>{const t=+k.dataset.t||0;k.classList.remove('skjult');
+   if(k.animate)k.animate([{transform:'rotateY(90deg) scale(1.15)'},{transform:'none'}],{duration:350});
+   lyd(()=>{tone(330+i*110,0,.15);tone(660+i*110,.06,.25)});
+   if(t>=8)setTimeout(()=>{if(k.animate)k.animate([{transform:'rotateY(0)'},{transform:'rotateY(360deg)'}],{duration:700,easing:'ease-in-out'});lyd(()=>[784,1047,1319].forEach((f,j)=>tone(f,j*.09,.5)))},450);
+   if(i===kortene.length-1)nav.forEach(x=>x.disabled=false);
+  },500+i*650));
+ },1250);
+};
+let esk=0;
+function nyKnapp(){const b=document.createElement('button');b.className='opp bred';b.textContent='Åpne en ny eske';b.onclick=()=>{$('kort').innerHTML='';visEsker()};$('kort').appendChild(b)}
+function visEsker(){const E=$('esker');E.innerHTML='';[['Vanlig',1],['Sølv',10],['Gull',20-buff.rabatt]].forEach(([n,pris],i)=>{const b=document.createElement('button');b.className='valg';b.innerHTML=`<span>${pris} mynt${pris>1?'er':''}</span><div class="eske e${i}"></div><span>${n}</span>`;b.onclick=()=>{esk=i;aapne(b.querySelector('.eske'))};E.appendChild(b)})}
+visEsker();
+info();penger(0);
+</script>
+<style>
+.k .lvl,.k.komb .lvl,.k.komb:not(.bunad) .lvl{position:absolute;top:3px;left:50%;transform:translateX(-50%);padding:0 8px;border-radius:8px;background:#15110a;border:1px solid #d9b45a;font:900 .66rem/13px Cinzel,serif;font-style:normal;letter-spacing:.5px;white-space:nowrap;color:#ffd878;text-shadow:0 0 6px #ffb80088;z-index:3}
+#kort>.liten3 .lvl{top:1px;font-size:.55rem;line-height:11px;padding:0 5px}
+.k:not(.gud)::before{content:'';position:absolute;inset:2px;pointer-events:none;--c:#e8d29a;background:linear-gradient(var(--c),var(--c)) 0 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 12px;background-repeat:no-repeat}
+.k>small{letter-spacing:.4px}
+.k .bar{box-shadow:0 0 0 1px #d9c48a66}
+.merke{width:1em;height:1em;fill:currentColor;opacity:.8;vertical-align:-.12em;margin-right:4px}
+.k .kat{border:0;border-top:1px solid #d9c48a88;border-bottom:1px solid #d9c48a88;box-shadow:inset 0 0 8px #0006}
+.k strong::after{content:'— ❖ —';display:block;font-size:.55rem;line-height:1;opacity:.55;margin-top:2px}
+.k>b,.k .art{box-shadow:inset 0 0 18px #000a,0 0 0 1px #000,0 0 0 3px #d9c48a66!important}
+.k .st{box-shadow:inset 0 0 0 1px #fff8,0 1px 3px #0008}
+.k .st i{border-bottom:1px solid #5c4a2233}
+.k.sol::before,.k.royk::before{left:-30%;top:-30%;bottom:-30%;width:auto}
+.k.royk{animation:glod 2.5s ease-in-out infinite alternate}
+@keyframes glod{to{box-shadow:0 0 28px 4px #ef4444}}
+.rom{position:absolute;top:3px;left:0;right:0;text-align:center;font:900 .9rem Cinzel,serif;color:#ffd700;z-index:2}
+nav button.bronse{background:#b87333!important;color:#fff!important}nav button.solv{background:#cbd5e1!important;color:#111!important}nav button.gull{background:linear-gradient(135deg,#fff3a0,#e0a800)!important;color:#111!important;animation:sveve .8s infinite alternate}
+body[data-bg]:not([data-bg="0"]) #land{display:none}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35}
+body[data-bg="1"]::after{background:radial-gradient(#fff 1px,transparent 2px) 0 0/43px 47px,radial-gradient(#ffe9a8 1px,transparent 3px) 13px 29px/97px 83px}
+body[data-bg="2"]::after{background:linear-gradient(115deg,transparent 20%,#4ade80 35%,transparent 48%,#22d3ee 60%,#a855f7 72%,transparent 85%)}
+body[data-bg="3"]::after{background:repeating-radial-gradient(circle at 50% 115%,#38bdf8 0 14px,transparent 16px 46px)}
+body[data-bg="4"]::after{background:linear-gradient(#f472b655 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#22d3ee55 1px,transparent 1px) 0 0/32px 32px,linear-gradient(transparent 40%,#f97316)}
+body[data-bg="5"]::after{background:radial-gradient(circle at 20% 25%,#f472b6,transparent 40%),radial-gradient(circle at 80% 55%,#60a5fa,transparent 45%),radial-gradient(circle at 35% 85%,#facc15,transparent 40%)}
+</style>
+<script>
+const kf={Dyr:'#f59e0b',Ting:'#60a5fa',Mat:'#4ade80',Personer:'#f472b6',Natur:'#2dd4bf',Kombinert:'#e5e7eb',Historie:'#ffd700'};
+const rom=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const gammelKort=kort;
+kort=(n,ny,base)=>{const d=gammelKort(n,ny,base),c=alle[n];d.dataset.k=c.k;
+ const form={Dyr:'M12 13c3 0 6 4 5 6s-3 1-5 1-4 1-5-1 2-6 5-6zM5 8a2 3 0 1 0 .1 0zM10 4a2 3 0 1 0 .1 0zM15 4a2 3 0 1 0 .1 0zM19 8a2 3 0 1 0 .1 0z',Ting:'M14 3a6 6 0 0 0-5 8L3 17l4 4 6-6a6 6 0 0 0 8-7l-4 3-3-3 3-4z',Mat:'M12 7c3-3 9-1 8 5s-5 10-8 8c-3 2-7-2-8-8s5-8 8-5zM12 7c0-3 2-5 4-5 0 3-2 5-4 5z',Personer:'M12 3a4 4 0 1 0 .1 0zM4 21c0-6 3-9 8-9s8 3 8 9z',Natur:'M12 2l7 9h-4l5 7h-7v4h-2v-4H4l5-7H5z',Kombinert:'M8 5a7 7 0 1 0 .1 0zM16 5a7 7 0 1 0 .1 0z',Historie:'M2 8l10-6 10 6zM5 10h3v9H5zM10.5 10h3v9h-3zM16 10h3v9h-3zM3 20h18v2H3z',Guder:'M3 18L2 6l6 5 4-8 4 8 6-5-1 12z','Udødelige':'M12 2c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 0 3 2 4 3 4-1-4 0-7 1-10z'};
+ d.style.setProperty('--kf',kf[c.k]||(c.k==='Udødelige'?'#ef4444':'#ffd700'));
+ d.querySelector('.kat')?.insertAdjacentHTML('afterbegin',`<svg class="merke" viewBox="0 0 24 24"><path d="${form[c.k]||form.Ting}"/></svg>`);
+ {const l=d.querySelector('.lv'),lv=!base&&niv[n]?niv[n].n:1;if(l)l.remove();
+ d.insertAdjacentHTML('beforeend',`<em class="lvl">Level ${lv}</em>`)}
+ if(!base&&oppdrag.some(o=>o.n===n&&Date.now()>=o.slutt))d.insertAdjacentHTML('beforeend','<small>🎁 Hjemme fra oppdrag</small>');return d};
+setInterval(()=>{const b=document.querySelector('nav button[data-v=opp]'),a=oppdrag.filter(o=>Date.now()>=o.slutt).length;if(b)['bronse','solv','gull'].forEach((c,i)=>b.classList.toggle(c,a===i+1))},1000);
+const gammelPenger=penger;
+penger=(n,k=0)=>{if(n>0&&Date.now()<buff.x2)n*=2;if(k===-1&&buff.spinn>0){buff.spinn--;lagreBuff();k=0}gammelPenger(n,k)};
+function boder(K,e){
+ const pris=e===1?50:100,varer=e===1?[['Garantert ★7 eller bedre i neste eske',()=>buff.god=1],['Behold alle kort i 5 esker',()=>buff.alle+=5],['10 gratis spinn',()=>buff.spinn+=10],['2x mynter i 20 min',()=>buff.x2=Date.now()+1200000]]:[['+1 maks stamina',()=>buff.stam++],['Gull-esken 1 mynt billigere',()=>buff.rabatt=Math.min(10,buff.rabatt+1)]];
+ K.innerHTML=`<div class="bred">Handelsmannen: ${e===1?'fordeler':'permanente oppgraderinger'}. Ett kjøp: ${pris} mynter.</div>`;
+ varer.forEach(([t,f])=>{const b=document.createElement('button');b.className='opp bred';b.textContent=t;b.disabled=mynter<pris;b.onclick=()=>{if(mynter<pris)return;penger(-pris);f();lagreBuff();lyd(()=>klang(7));K.innerHTML=`<div class="bred">Kjøpt: ${t}</div>`;nyKnapp()};K.appendChild(b)});
+ nyKnapp();
+}
+const bgn=['Landskap','Stjernehimmel','Nordlys','Havbølger','Retro','Fargetåke'],settBg=i=>{document.body.dataset.bg=i;try{localStorage.bg=i}catch(e){}};
+try{settBg(localStorage.bg||0)}catch(e){}
+const gammelFarger=farger;
+farger=K=>{gammelFarger(K);bgn.forEach((n,i)=>{const b=document.createElement('button');b.className='opp';b.textContent=n;b.onclick=()=>settBg(i);K.appendChild(b)})};
+function flipp(K){
+ K.innerHTML='';const info2=t=>{const d=document.createElement('div');d.className='bred';d.innerHTML=t;K.appendChild(d);return d};
+ if(samling.size<3)return info2('Du trenger minst 3 kort.');
+ info2('Flipp: velg 3 kort. Kort som lander med baksiden opp går til den som flippet.');
+ const bland=l=>l.sort(()=>Math.random()-.5),mine=[];
+ bland([...samling].filter(n=>(niv[n]?.n||1)<2&&!skadd(n))).slice(0,15).forEach(n=>{const c=kort(n);c.classList.add('velg');c.onclick=()=>{if(mine.includes(n))return;mine.push(n);c.style.outline='5px solid #22c55e';if(mine.length===3)start()};K.appendChild(c)});
+ function start(){
+  const snitt=Math.round(mine.reduce((a,n)=>a+alle[n].t,0)/3),navn=['Du','Spiller 2','Spiller 3'];
+  const lag=[mine,...[1,2].map(()=>bland(Object.keys(alle).filter(n=>Math.abs(alle[n].t-snitt)<=1)).slice(0,3))];
+  const rekke=[0,1,2].sort((a,b)=>Math.max(...lag[b].map(n=>alle[n].t))-Math.max(...lag[a].map(n=>alle[n].t))||Math.random()-.5);
+  let midt=lag.flat(),tur=0;const poeng=[0,0,0];
+  const tegn=logg=>{K.innerHTML='';const p=rekke[tur%3];
+   info2(`${navn.map((x,i)=>x+': '+poeng[i]).join(', ')}<br>${logg}`);
+   if(!midt.length){const m=Math.max(...poeng);info2(`Vinner: ${navn.filter((x,i)=>poeng[i]===m).join(' og ')}!`);const b=document.createElement('button');b.className='opp bred';b.textContent='Spill igjen';b.onclick=()=>flipp(K);K.appendChild(b);return}
+   const b=document.createElement('button');b.className='opp bred';b.textContent=`${navn[p]} flipper`;K.appendChild(b);
+   const kortene=midt.map(n=>{const c=kort(n,false,1);K.appendChild(c);return c});
+   let låst=false;b.onclick=()=>{if(låst)return;låst=true;const bak=midt.map(()=>Math.random()<.5);
+    kortene.forEach((c,i)=>{if(c.animate)c.animate([{transform:'rotateY(0)'},{transform:'rotateY(1080deg)'}],{duration:900});setTimeout(()=>{if(bak[i])c.classList.add('skjult')},900)});
+    lyd(()=>[400,500,600,700].forEach((f,j)=>tone(f,j*.12,.15)));
+    setTimeout(()=>{if(!b.isConnected)return;const tatt=bak.filter(Boolean).length;poeng[p]+=tatt;midt=midt.filter((n,i)=>!bak[i]);tur++;tegn(`${navn[p]} fikk ${tatt} kort.`)},2000)};
+  };tegn('Beste kort starter.');
+ }
+}
+{const b=document.createElement('button');b.textContent='Flipp';b.dataset.v='flipp';b.onclick=()=>{meny('flipp');flipp($('kort'))};document.querySelector('nav').appendChild(b)}
+</script>
+<style>
+.k[data-k='Dyr']>b,.k[data-k='Dyr'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#f6c879,#4f7a52)!important}
+.k[data-k='Ting']>b,.k[data-k='Ting'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#c3d3ea,#3a4a6b)!important}
+.k[data-k='Mat']>b,.k[data-k='Mat'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#ffd9a0,#8a4a32)!important}
+.k[data-k='Personer']>b,.k[data-k='Personer'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#f1b5c9,#5a3560)!important}
+.k[data-k='Natur']>b,.k[data-k='Natur'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#bfe6f5,#2f7065)!important}
+.k[data-k='Kombinert']>b,.k[data-k='Kombinert'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#f3e2a6,#6a6a8c)!important}
+.k[data-k='Historie']>b,.k[data-k='Historie'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#ffe39a,#8a5a20)!important}
+.k[data-k='Guder']>b,.k[data-k='Guder'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#fff0b0,#4c1d95)!important}
+.k[data-k='Udødelige']>b,.k[data-k='Udødelige'] .art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38L18 22 34 36 55 16 76 34 90 24 100 32V60H0Z' fill='%23000' opacity='.22'/%3E%3Cpath d='M0 46L22 34 45 47 68 32 100 46V60H0Z' fill='%23000' opacity='.42'/%3E%3Cpath d='M0 55Q30 44 55 53T100 50V60H0Z' fill='%23000' opacity='.75'/%3E%3C/svg%3E") bottom/100% 100% no-repeat,radial-gradient(circle at 70% 26%,#fff 0 5%,#fff6 9%,transparent 24%),linear-gradient(#ff8a3d,#3a0505)!important}
+#kort .art>rect:first-of-type{display:none}
+#kort{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#kort>.k{min-width:0;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#kort>.k.bred{width:60%}
+#kort:has(>.liten3){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px}
+#kort>.liten3{font-size:.62rem;padding:3px!important;padding-top:16px!important;border-width:3px!important}
+#kort>.liten3 strong{font-size:.66rem}
+#kort>.liten3 .kat{font-size:.55rem;letter-spacing:0}
+#kort>.liten3 .kat small,#kort>.liten3 .bar{display:none}
+#kort>.liten3>b,#kort>.liten3 .art{height:48px!important;line-height:48px;font-size:1.7rem;margin:2px 0}
+#kort>.liten3 .st i{font-size:.56rem;padding:1px 0}
+.spillere{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.spiller{background:#0009;color:#fff;border:2px solid #fff3;border-radius:12px;padding:6px 2px;text-align:center;min-height:64px}
+.spiller b{display:block;font-size:1.6rem}.spiller.tur{border-color:#ffd700;box-shadow:0 0 14px #ffd700}
+.bord{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:16px;background:radial-gradient(#1f6b45,#0c2e1f);border:4px solid #8d6a34;perspective:700px}
+.brikke{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,1.4,.5,1),opacity .5s;cursor:pointer}
+.brikke>div{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--r);background:linear-gradient(#3a3226,#120f0b);color:#fff;font:700 .65rem Cinzel,serif;text-align:center;box-shadow:0 5px 10px #000a}
+.brikke b{font-size:2rem}
+.brikke>div+div{transform:rotateY(180deg);border-color:#ffd45e;background:repeating-linear-gradient(45deg,#4c1d95 0 8px,#6d28d9 8px 16px);font-size:1.8rem}
+.brikke.tatt{box-shadow:0 0 18px 5px #ffd700;border-radius:10px}
+</style>
+<script>
+const gammelArena=arena;
+arena=K=>{gammelArena(K);K.querySelectorAll(':scope>.k.velg').forEach(c=>c.classList.add('liten3'))};
+flipp=function(K){
+ const boks=h=>{const d=document.createElement('div');d.className='bred';d.innerHTML=h;K.appendChild(d);return d};
+ const knapp=(t,f)=>{const b=document.createElement('button');b.className='opp bred';b.textContent=t;b.onclick=f;K.appendChild(b);return b};
+ const bland=l=>l.sort(()=>Math.random()-.5),mine=[];
+ K.innerHTML='';if([...samling].filter(n=>(niv[n]?.n||1)<2&&!skadd(n)&&!['Guder','Udødelige','Historie'].includes(alle[n].k)).length<3)return boks('Du trenger minst 3 kort på level 1. Guder, udødelige og historie kan ikke flippes.');
+ boks('<b>Velg 3 kort til bordet. Det koster 1 stamina.</b><br>Flip kortene. De som lander med bildet opp, er dine. Flest kort gir 3 tickets, nest flest 1 og færrest ingen. Deler to seieren, får de 2 hver. Står alle likt, får alle 1.');
+ const start=knapp('Valgt 0 av 3',()=>{if(mine.length!==3)return;if(stamina()<1){start.textContent='Tom for stamina';return}stamina(-1);spill()});
+ bland([...samling].filter(n=>(niv[n]?.n||1)<2&&!skadd(n)&&!['Guder','Udødelige','Historie'].includes(alle[n].k))).slice(0,15).forEach(n=>{const c=kort(n);c.classList.add('velg','liten3');c.onclick=()=>{const i=mine.indexOf(n);if(i>=0)mine.splice(i,1);else if(mine.length<3)mine.push(n);c.style.outline=mine.includes(n)?'4px solid #22c55e':'';start.textContent=mine.length<3?`Valgt ${mine.length} av 3`:'Legg kortene på bordet'};K.appendChild(c)});
+ function spill(){
+  const snitt=Math.round(mine.reduce((a,n)=>a+alle[n].t,0)/3),navn=['Du','Sondre','Ada'];
+  const lag=[mine,...[1,2].map(()=>bland(Object.keys(alle).filter(n=>Math.abs(alle[n].t-snitt)<=1&&!mine.includes(n)&&!['Guder','Udødelige','Historie'].includes(alle[n].k))).slice(0,3))];
+  const beste=i=>Math.max(...lag[i].map(n=>alle[n].t));
+  const rekke=[0,1,2].sort((a,b)=>beste(b)-beste(a)||Math.random()-.5),vunnet=[[],[],[]];
+  K.innerHTML='';const topp=boks(''),melding=boks(''),bord=boks('');bord.className='bred bord';
+  let igjen=bland(lag.flat()).map(n=>{const e=document.createElement('div');e.className='brikke';e.style.setProperty('--r',farge[alle[n].t]);e.innerHTML=`<div><b>${alle[n].ikon}</b>${n}<small>★${alle[n].t+1}</small></div><div>✦</div>`;bord.appendChild(e);return{n,e,v:0}}),tur=0,låst=false;
+  const vis=()=>{const p=rekke[tur%3];topp.className='bred spillere';topp.innerHTML=navn.map((x,i)=>`<div class="spiller${i===p&&igjen.length?' tur':''}">${x}<b>${vunnet[i].length}</b>${vunnet[i].map(n=>alle[n].ikon).join('')}</div>`).join('');return p};
+  const kast=()=>{if(låst||!igjen.length||!bord.isConnected)return;låst=true;const p=rekke[tur%3];
+   lyd(()=>[0,1,2,3,4,5].forEach(j=>tone(420+j*70,j*.09,.12)));
+   const res=igjen.map((k,i)=>{const bak=Math.random()<.5;k.v+=1800+(bak!==!!(k.v%360)?180:0);k.e.style.transitionDelay=i*.07+'s';k.e.style.transform=`rotateY(${k.v}deg)`;return bak});
+   setTimeout(()=>{const tatt=igjen.filter((k,i)=>!res[i]);tatt.forEach(k=>k.e.classList.add('tatt'));melding.textContent=tatt.length?`${navn[p]} tar ${tatt.length} kort!`:`${navn[p]} fikk ingen.`;if(tatt.length)lyd(()=>[659,880,1175].forEach((f,j)=>tone(f,j*.08,.4)));
+    setTimeout(()=>{tatt.forEach(k=>{k.e.style.opacity=0;k.e.style.pointerEvents='none';vunnet[p].push(k.n)});igjen=igjen.filter(k=>!tatt.includes(k));tur++;låst=false;neste()},1100)},1300+igjen.length*70)};
+  const neste=()=>{const p=vis();
+   if(!igjen.length){const m=Math.max(...vunnet.map(v=>v.length));melding.textContent=`🏆 Vinner: ${navn.filter((x,i)=>vunnet[i].length===m).join(' og ')}!`;bord.remove();konfetti();
+    const premie=(()=>{const a=vunnet.map(v=>v.length),topp=Math.max(...a),n=a.filter(x=>x===topp).length;return n===3?1:a[0]===topp?(n===2?2:3):a[0]===Math.min(...a)?0:1})();penger(0,premie);boks(`<b>Du fikk ${vunnet[0].length} kort og vinner ${premie} ticket${premie===1?'':'s'} 🎟️</b>`);
+    knapp('Spill igjen',()=>flipp(K));vunnet[0].forEach(n=>{const c=kort(n,false,1);c.classList.add('liten3');K.appendChild(c)});return}
+   if(p===0)melding.textContent+=' Din tur: trykk på bordet!';else{melding.textContent+=` ${navn[p]} flipper …`;setTimeout(kast,1300)}};
+  bord.onclick=()=>{if(rekke[tur%3]===0)kast()};
+  melding.textContent=`${navn[rekke[0]]} har det beste kortet og starter.`;neste();scrollTo(0,0);
+ }
+};
+</script>
+
+
+
+<style>
+nav{grid-template-columns:repeat(6,1fr)!important}
+nav button{order:3!important;grid-column:span 2!important}
+nav button[data-v=aapne],nav button[data-v=arena],nav button[data-v=hjul]{order:1!important}
+nav button[data-v=opp],nav button[data-v=kunnskap],nav button[data-v=flipp]{order:2!important;padding:12px 0!important;font-size:.88rem!important;font-weight:800;opacity:1;border:2px solid #ffd34d}
+nav button[data-v=farge],nav button[data-v=sprak],nav button[data-v=dj]{order:4!important;opacity:.7}
+nav button[data-v=sprak]{order:5!important}
+nav button[data-v=shop]{order:4!important}
+nav button[data-v=farge]{order:5!important}
+nav button[data-v=dj]{order:6!important}
+nav button[data-v=sprak]{order:7!important;grid-column:span 6!important}
+.sortering{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.sortering .opp{margin:0;font-size:.7rem}
+</style>
+<script>
+document.querySelectorAll('nav button').forEach(b=>{if(b.textContent.includes('Språk'))b.dataset.v='sprak'});
+Object.assign(slår,{Guder:'Udødelige','Udødelige':'Historie',Historie:'Guder'});
+const styrketekst=(a,b)=>slår[alle[a].k]===alle[b].k?`<b style="color:#4ade80">▲ ${a} er sterk mot ${b} (dobbel skade)</b>`:slår[alle[b].k]===alle[a].k?`<b style="color:#f87171">▼ ${a} er svak mot ${b}</b>`:`<b>● Nøytral kamp</b>`;
+let sv='t',sned=true;
+function sorterListe(K,navn,lag){
+ const bar=document.createElement('div');bar.className='sortering';K.appendChild(bar);let kortene=[];
+ const tegn=()=>{bar.innerHTML='';kortene.forEach(c=>c.remove());
+  [['t','⭐ Sjeldenhet'],['lv','⬆️ Level'],['ny','🆕 Nyeste'],['skade','⚔️ Skade'],['liv','❤️ Liv'],['dodge','💨 Dodge'],['blokk','🛡️ Blokk']].forEach(([k,t])=>{const b=document.createElement('button');b.className='opp';b.textContent=t+(sv===k?(sned?' ↓':' ↑'):'');if(sv===k)b.style.outline='3px solid #22c55e';b.onclick=()=>{sned=sv===k?!sned:true;sv=k;tegn()};bar.appendChild(b)});
+  const orden=[...samling],v=n=>sv==='ny'?fatt[n]||orden.indexOf(n):sv==='t'?alle[n].t:sv==='lv'?niv[n]?.n||1:tall(n)[sv];
+  kortene=[...navn].sort((a,b)=>(v(b)-v(a))*(sned?1:-1)).map(n=>{const c=lag(n);K.appendChild(c);return c})};
+ tegn();
+}
+minsamling=K=>{K.innerHTML='';if(!samling.size){K.innerHTML='<div class="bred">Åpne en pakke for å få kort.</div>';return}
+ sorterListe(K,[...samling],n=>{const c=kort(n);if(borte(n))c.insertAdjacentHTML('beforeend','<small>🧭 På oppdrag</small>');c.onclick=()=>snu(c,n);return c})};
+const gammelStyrker=styrker;
+styrker=K=>{gammelStyrker(K);K.insertAdjacentHTML('beforeend',`<div class="bred"><h3>De store kortene</h3><svg viewBox="0 0 300 230" width="100%"><defs><marker id="pil2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd700"/></marker></defs><path d="M175 70L220 145M200 185H105M80 145L125 70" stroke="#ffd700" stroke-width="5" fill="none" marker-end="url(#pil2)"/>${[[150,40,'Guder','⚜️'],[240,180,'Udødelige','💀'],[60,180,'Historie','📜']].map(([x,y,t,i])=>`<circle cx="${x}" cy="${y}" r="36" fill="#1e1045" stroke="#ffd700" stroke-width="3"/><text x="${x}" y="${y}" text-anchor="middle" font-size="20">${i}</text><text x="${x}" y="${y+19}" text-anchor="middle" font-size="11" fill="#fff">${t}</text>`).join('')}</svg><p>Guder slår udødelige, udødelige slår historie, historie slår guder. Dobbel skade.</p></div>`)};
+const lesq=t=>t.split('\n').map(r=>r.split('|'));
+const banker=[['🌍 Generell kunnskap',[...quizbank]],['⚽ Fotball',lesq(`Hvor mange spillere har et lag på banen?|11|10|12
+Hvor lenge varer en omgang?|45 min|40 min|50 min
+Hvem vant VM i 2022?|Argentina|Frankrike|Brasil
+Hvem vant VM i 2018?|Frankrike|Kroatia|Belgia
+Hvem vant VM i 2014?|Tyskland|Argentina|Spania
+Hvem vant VM i 2010?|Spania|Nederland|Tyskland
+Hvem vant VM i 2002?|Brasil|Tyskland|Italia
+Hvem vant VM i 2006?|Italia|Frankrike|Portugal
+Hvem vant det første VM?|Uruguay|Argentina|Brasil
+Hvem har vunnet flest VM for menn?|Brasil|Tyskland|Italia
+Hvem vant EM i 2016?|Portugal|Frankrike|Wales
+Hvem vant EM i 2024?|Spania|England|Tyskland
+Hvem vant EM i 1992?|Danmark|Tyskland|Sverige
+Hvem vant EM i 2004?|Hellas|Portugal|Tsjekkia
+Hva heter Liverpools hjemmebane?|Anfield|Goodison Park|Old Trafford
+Hva heter Manchester Uniteds hjemmebane?|Old Trafford|Etihad|Anfield
+Hva heter Arsenals hjemmebane?|Emirates|Stamford Bridge|Villa Park
+Hva heter Barcelonas stadion?|Camp Nou|Bernabéu|Mestalla
+Hva heter Real Madrids stadion?|Bernabéu|Camp Nou|San Siro
+Hva er Norges nasjonalarena?|Ullevaal|Lerkendal|Brann Stadion
+Hvilken by spiller Rosenborg i?|Trondheim|Bergen|Oslo
+Hvilken by spiller Brann i?|Bergen|Stavanger|Molde
+Hvilken by spiller Viking i?|Stavanger|Haugesund|Sandnes
+Hvor spiller Bodø/Glimt?|Aspmyra|Lerkendal|Intility
+Hvilket kort gir utvisning?|Rødt|Gult|Grønt
+Hvor langt fra mål tas straffespark?|11 m|9 m|16 m
+Hvem kan bruke hendene i feltet?|Keeperen|Kapteinen|Stopperen
+Hva er hat trick?|Tre mål av én spiller|Tre assist|Tre gule kort
+Hvilket land kommer Messi fra?|Argentina|Spania|Uruguay
+Hvilket land kommer Mbappé fra?|Frankrike|Belgia|Kamerun
+Hvilket land kommer Salah fra?|Egypt|Marokko|Tunisia
+Hvilken posisjon er Ødegaard kjent for?|Midtbane|Keeper|Midtstopper
+Hvem trente Manchester United i over 26 år?|Alex Ferguson|Arsène Wenger|José Mourinho
+Hvem scoret «Guds hånd»-målet?|Maradona|Pelé|Zidane
+Hvor mange bytter i vanlig ordinær tid i toppfotball?|5|3|7`)],['🎵 Musikk',lesq(`Hvor mange strenger har en vanlig gitar?|6|4|5
+Hvor mange strenger har en vanlig bassgitar?|4|6|5
+Hvor mange strenger har en fiolin?|4|6|5
+Hvor mange tangenter har et vanlig piano?|88|76|100
+Hvilket band hadde Freddie Mercury?|Queen|Kiss|U2
+Hvor kom The Beatles fra?|Liverpool|London|Manchester
+Hvem kalles kongen av pop?|Michael Jackson|Prince|Elvis
+Hvem kalles kongen av rock?|Elvis Presley|Chuck Berry|Buddy Holly
+Hvilket land kommer ABBA fra?|Sverige|Norge|Danmark
+Hvilket land kommer a-ha fra?|Norge|Sverige|England
+Hvem er vokalist i a-ha?|Morten Harket|Magne Furuholmen|Paul Waaktaar
+Hvem komponerte «Peer Gynt»-suiten?|Grieg|Sibelius|Halvorsen
+Hvem komponerte «Tryllefløyten»?|Mozart|Bach|Verdi
+Hvem komponerte «De fire årstider»?|Vivaldi|Händel|Haydn
+Hvem komponerte «Svanesjøen»?|Tsjajkovskij|Chopin|Stravinskij
+Hvilken komponist ble døv?|Beethoven|Mozart|Bach
+Hva betyr «forte»?|Sterkt|Svakt|Sakte
+Hva betyr «piano» i noter?|Svakt|Sterkt|Raskt
+Hva måler BPM?|Tempo|Volum|Toneart
+Hvor mange linjer har et notesystem?|5|4|6
+Hvor mange spiller i en kvartett?|4|3|5
+Hvor mange spiller i en trio?|3|2|4
+Hvilket instrument har slide?|Trombone|Fløyte|Klarinett
+Hvilket er et treblåseinstrument?|Klarinett|Trompet|Tuba
+Hvilket er et messinginstrument?|Tuba|Obo|Fagott
+Hvor oppsto reggae?|Jamaica|Cuba|Brasil
+Hvor oppsto samba?|Brasil|Argentina|Spania
+Hvor oppsto hiphop?|New York|London|Paris
+Hvor oppsto flamenco?|Spania|Italia|Mexico
+Hvem er kjent for «Thriller»?|Michael Jackson|Stevie Wonder|James Brown
+Hva heter Norges store melodikonkurranse?|Melodi Grand Prix|Idol|Stjernekamp
+Hvilken gruppe vant Eurovision for Sverige i 1974?|ABBA|Roxette|Europe
+Hvem vant Eurovision for Norge i 2009?|Alexander Rybak|KEiiNO|Bobbysocks
+Hvilken DJ står bak «Firestone»?|Kygo|Alan Walker|Avicii
+Hvem står bak «Faded»?|Alan Walker|Kygo|Matoma
+Hvem er kjent for låten «Bohemian Rhapsody»?|Queen|The Beatles|Pink Floyd
+Hvem er kjent for låten «We Will Rock You»?|Queen|Kiss|AC/DC
+Hvem er kjent for låten «Hey Jude»?|The Beatles|The Rolling Stones|The Kinks
+Hvem er kjent for låten «Yesterday»?|The Beatles|Elton John|Bee Gees
+Hvem er kjent for låten «Satisfaction»?|The Rolling Stones|The Who|The Doors
+Hvem er kjent for låten «Billie Jean»?|Michael Jackson|Prince|Lionel Richie
+Hvem er kjent for låten «Purple Rain»?|Prince|Michael Jackson|David Bowie
+Hvem er kjent for låten «Like a Virgin»?|Madonna|Cyndi Lauper|Whitney Houston
+Hvem er kjent for låten «I Will Always Love You (filmhiten fra 1992)»?|Whitney Houston|Mariah Carey|Celine Dion
+Hvem er kjent for låten «My Heart Will Go On»?|Celine Dion|Shania Twain|Enya
+Hvem er kjent for låten «Rocket Man»?|Elton John|David Bowie|Billy Joel
+Hvem er kjent for låten «Heroes»?|David Bowie|Queen|U2
+Hvem er kjent for låten «Imagine»?|John Lennon|Paul McCartney|Bob Dylan
+Hvem er kjent for låten «Blowin' in the Wind»?|Bob Dylan|Neil Young|Johnny Cash
+Hvem er kjent for låten «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|UB40
+Hvem er kjent for låten «Hotel California»?|Eagles|Fleetwood Mac|Toto
+Hvem er kjent for låten «Africa»?|Toto|Journey|Genesis
+Hvem er kjent for låten «Sweet Child o' Mine»?|Guns N' Roses|Bon Jovi|Aerosmith
+Hvem er kjent for låten «Livin' on a Prayer»?|Bon Jovi|Europe|Def Leppard
+Hvem er kjent for låten «The Final Countdown»?|Europe|Scorpions|Roxette
+Hvem er kjent for låten «Smells Like Teen Spirit»?|Nirvana|Pearl Jam|Green Day
+Hvem er kjent for låten «Wonderwall»?|Oasis|Blur|Coldplay
+Hvem er kjent for låten «Yellow»?|Coldplay|Keane|Travis
+Hvem er kjent for låten «In the End»?|Linkin Park|Limp Bizkit|Evanescence
+Hvem er kjent for låten «Lose Yourself»?|Eminem|50 Cent|Jay-Z
+Hvem er kjent for låten «Hey Ya!»?|OutKast|Black Eyed Peas|Usher
+Hvem er kjent for låten «Toxic»?|Britney Spears|Christina Aguilera|Kylie Minogue
+Hvem er kjent for låten «Single Ladies»?|Beyoncé|Rihanna|Alicia Keys
+Hvem er kjent for låten «Umbrella»?|Rihanna|Beyoncé|Ciara
+Hvem er kjent for låten «Poker Face»?|Lady Gaga|Katy Perry|Kesha
+Hvem er kjent for låten «Firework»?|Katy Perry|Lady Gaga|P!nk
+Hvem er kjent for låten «Rolling in the Deep»?|Adele|Duffy|Amy Winehouse
+Hvem er kjent for låten «Rehab»?|Amy Winehouse|Adele|Joss Stone
+Hvem er kjent for låten «Shape of You»?|Ed Sheeran|Sam Smith|Shawn Mendes
+Hvem er kjent for låten «Blinding Lights»?|The Weeknd|Bruno Mars|Harry Styles
+Hvem er kjent for låten «Uptown Funk»?|Mark Ronson med Bruno Mars|Pharrell Williams|Justin Timberlake
+Hvem er kjent for låten «Happy»?|Pharrell Williams|Bruno Mars|CeeLo Green
+Hvem er kjent for låten «Bad Guy»?|Billie Eilish|Lorde|Olivia Rodrigo
+Hvem er kjent for låten «Drivers License»?|Olivia Rodrigo|Billie Eilish|Tate McRae
+Hvem er kjent for låten «Anti-Hero»?|Taylor Swift|Selena Gomez|Miley Cyrus
+Hvem er kjent for låten «Flowers (2023)»?|Miley Cyrus|Dua Lipa|Taylor Swift
+Hvem er kjent for låten «Levitating»?|Dua Lipa|Doja Cat|Ariana Grande
+Hvem er kjent for låten «As It Was»?|Harry Styles|Niall Horan|Zayn
+Hvem er kjent for låten «Despacito»?|Luis Fonsi|Enrique Iglesias|Ricky Martin
+Hvem er kjent for låten «Wake Me Up (2013)»?|Avicii|Calvin Harris|David Guetta
+Hvem er kjent for låten «Titanium»?|David Guetta med Sia|Avicii|Zedd
+Hvem er kjent for låten «Dancing Queen»?|ABBA|Ace of Base|Boney M
+Hvem er kjent for låten «Waterloo»?|ABBA|Bee Gees|The Carpenters
+Hvem er kjent for låten «Stayin' Alive»?|Bee Gees|ABBA|Earth, Wind & Fire
+Hvem er kjent for låten «Take On Me»?|a-ha|Alphaville|Pet Shop Boys
+Hvem er kjent for låten «Hunting High and Low»?|a-ha|Duran Duran|Röyksopp
+Hvem er kjent for låten «Fairytale»?|Alexander Rybak|Didrik Solli-Tangen|Tix
+Hvem er kjent for låten «La det swinge»?|Bobbysocks|Dollie de Luxe|Ketil Stokkan
+Hvem er kjent for låten «Fyrverkeri»?|Karpe|Cezinne|Gabrielle
+Hvem er kjent for låten «Ting som du gjør»?|Gabrielle|Astrid S|Sigrid
+Hvem er kjent for låten «Don't Kill My Vibe»?|Sigrid|Aurora|Dagny
+Hvem er kjent for låten «Runaway (norsk artist)»?|Aurora|Sigrid|Ina Wroldsen
+Hvem er kjent for låten «Vinsjan på kaia»?|Plumbo|Hellbillies|Vassendgutane
+Hvem er kjent for låten «Sommeren er kort»?|D.D.E.|Postgirobygget|CC Cowboys
+Hvem er kjent for låten «Idyll»?|Postgirobygget|deLillos|Dumdum Boys
+Hvem er kjent for låten «Splitter pine»?|Dumdum Boys|Raga Rockers|deLillos
+Hvem er kjent for låten «Lys og varme»?|Åge Aleksandersen|Bjørn Eidsvåg|Lars Lillo-Stenberg
+Hvem er kjent for låten «Eg ser»?|Bjørn Eidsvåg|Sigvart Dagsland|Jan Eggum
+Hvem er kjent for låten «Se ilden lyse»?|Sissel Kyrkjebø|Elisabeth Andreassen|Maria Mena`)]];
+const gammelQuiz=kunnskap;
+kunnskap=(K,m,v)=>{if(m!==undefined)return gammelQuiz(K,m,v);K.innerHTML='<div class="bred">Velg quiz. 5 riktige på rad gir kort og 2 tickets. Koster 1 stamina.</div>';
+ banker.forEach(([navn,l])=>{const b=document.createElement('button');b.className='opp bred';b.textContent=navn;b.onclick=()=>{quizbank.splice(0,quizbank.length,...l);igjen=[];rette=0;betalt=false;gammelQuiz(K)};K.appendChild(b)})};
+</script>
+<script>
+styrker=K=>{
+ const ring=(liste,R,r,farge,fyll,tekst,id)=>{const pos=i=>{const v=(i*360/liste.length-90)*Math.PI/180;return[200+R*Math.cos(v),200+R*Math.sin(v)]};
+  let g=`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${farge}"/></marker>`;
+  liste.forEach(([n,ik],i)=>{const [x,y]=pos(i),[u,v]=pos((i+1)%liste.length),L=Math.hypot(u-x,v-y),p=t=>`${x+(u-x)*t} ${y+(v-y)*t}`;
+   g+=`<path d="M${p((r+3)/L)}L${p(1-(r+6)/L)}" stroke="${farge}" stroke-width="4" marker-end="url(#${id})"/><circle cx="${x}" cy="${y}" r="${r}" fill="${fyll}" stroke="${farge}" stroke-width="3"/><text x="${x}" y="${y}" text-anchor="middle" font-size="${r*.6}">${ik}</text><text x="${x}" y="${y+r*.55}" text-anchor="middle" font-size="${r*.33}" fill="${tekst}">${n}</text>`});return g};
+ const stor=[['Personer','🧍'],['Mat','🍎'],['Dyr','🐾'],['Natur','🌳'],['Ting','🔧']];
+ K.innerHTML=`<div class="bred">Pilen peker på den man slår. Sterk mot = dobbel skade.<svg viewBox="0 0 400 390" width="100%"><circle cx="200" cy="200" r="160" fill="#0004"/>${ring(stor,160,36,'#ff8a1f','#fff','#222','p5')}${ring([['Guder','⚜️'],['Udødelige','💀'],['Historie','📜']],70,29,'#ffd700','#1e1045','#fff','p3')}</svg>${stor.map(([n,ik])=>`<p>${ik} <b>${n}</b> slår ${slår[n].toLowerCase()}</p>`).join('')}<p><b>Midten:</b> guder slår udødelige, udødelige slår historie, historie slår guder.</p><p>Alle andre møter gir vanlig skade.</p></div>`;
+};
+</script>
+<style>
+.k.k.gud.udod:not(.skjult),.k.k.gud.royk:not(.skjult){background:radial-gradient(circle at 50% 0,#9f1239,transparent 60%),linear-gradient(#4a0611,#0a0203)!important;border-color:#dc2626!important;color:#ffe1e1}
+.flis.flis.gud.udod{background:linear-gradient(#7f0d1d,#0a0203)!important;border-color:#dc2626!important;color:#ffe1e1}
+.flis.udod.mangler{filter:grayscale(1)}
+</style>
+<script>
+{const før=kort;kort=(n,ny,base)=>{const d=før(n,ny,base);if(alle[n].k==='Udødelige')d.classList.add('gud','royk','udod');return d}}
+</script>
+<style>#esker{flex-wrap:wrap}.gode{flex-basis:100%;text-align:center;background:#15110acc;color:#ffd878;border:1px solid #d9b45a;border-radius:10px;padding:6px;font-weight:700}</style>
+<script>
+{const før=visEsker;visEsker=()=>{før();const l=[];
+ if(buff.alle>0)l.push(`🎁 Behold alle kort: ${buff.alle} ${buff.alle===1?'eske':'esker'} igjen`);
+ if(buff.god)l.push('⭐ Garantert ★7 eller bedre i neste eske');
+ if(l.length)$('esker').insertAdjacentHTML('afterbegin',`<div class="gode">${l.join('<br>')}</div>`)};
+ visEsker();}
+</script>
+<style>.skade{position:absolute;top:2px;right:4px;font-size:1rem;z-index:4;filter:drop-shadow(0 1px 2px #000)}</style>
+<script>
+{const før=kort;kort=(n,ny,base)=>{const d=før(n,ny,base);if(!base&&skadd(n))d.insertAdjacentHTML('beforeend',`<span class="skade" title="Skadet, ${Math.ceil((skadeT[n]-Date.now())/60000)} min igjen">🩹</span>`);return d}}
+</script>
+<script>
+function visSkadde(K,hviler){
+ const tid=hviler?hvile:skadeT,er=n=>tid[n]>Date.now();
+ K.innerHTML='';const b=document.createElement('button');b.className='opp bred';b.textContent='Tilbake til samlingen';b.onclick=()=>minsamling(K);K.appendChild(b);
+ const l=[...samling].filter(er).sort((a,c)=>tid[a]-tid[c]);
+ if(!l.length){K.insertAdjacentHTML('beforeend',`<div class="bred gode">Ingen ${hviler?'hvilende':'skadde'} kort akkurat nå.</div>`);return}
+ l.forEach(n=>{const c=kort(n),t=document.createElement('small');t.className='gode';c.appendChild(t);K.appendChild(c);
+  const tikk=()=>{const s=Math.max(0,Math.ceil((tid[n]-Date.now())/1000));t.textContent=s?`${hviler?'Uthvilt':'Frisk'} om ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:hviler?'Uthvilt!':'Frisk igjen!';if(s)setTimeout(()=>{if(t.isConnected)tikk()},1000)};tikk()});
+}
+{const før=minsamling;minsamling=K=>{før(K);if(!samling.size)return;const b=document.createElement('button');b.className='opp bred';b.textContent=`🩹 Skadde kort (${[...samling].filter(skadd).length})`;b.onclick=()=>visSkadde(K);const h=document.createElement('button');h.className='opp bred';h.textContent=`😴 Hvilende kort (${[...samling].filter(n=>hvile[n]>Date.now()).length})`;h.onclick=()=>visSkadde(K,1);K.prepend(b,h)}}
+</script>
+<style>.k.k.crazy{animation:crazy 3s linear infinite!important}
+@keyframes crazy{0%,100%{box-shadow:0 0 18px 4px #f43f5e}25%{box-shadow:0 0 18px 4px #facc15}50%{box-shadow:0 0 18px 4px #22d3ee}75%{box-shadow:0 0 18px 4px #a855f7}}</style>
+<script>
+{const før=kort;kort=(n,ny,base)=>{const d=før(n,ny,base),u=+bunad[n]||0,h=d.querySelector('strong');if(!base&&u&&h){if(u>=10){d.classList.add('crazy');h.textContent='🌀 Ultra Crazy '+n}else if(u>1)h.textContent=`✦ Ultra ${n} ×${u}`}return d}}
+</script>
+<style>.faner{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.faner .opp{margin:0;font-size:.75rem;padding:9px 2px}
+.rad{grid-column:1/-1;background:#15110ae0;color:#f3ead6;border:1px solid #8d7a4e;border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left}
+.rad div{flex:1;min-width:0;font-size:.85rem}.rad b{display:block;font-family:Cinzel,serif}.rad button{font:700 .8rem system-ui;border:0;border-radius:8px;padding:9px 10px;background:#ffd34d;color:#221600}.rad button:disabled{background:#6665;color:#ccc}
+.rad u{display:block;height:6px;border-radius:3px;background:#fff2;margin-top:4px;text-decoration:none;overflow:hidden}.rad u i{display:block;height:100%;background:#ffd34d}</style>
+<script>
+let fane=0;
+const gammelKomb=komb;
+komb=(K,mappe)=>{
+ if(mappe){gammelKomb(K,true);const t=K.querySelector('button');if(t){t.textContent='Tilbake';t.onclick=()=>komb(K)}return}
+ K.innerHTML='';const rad=()=>{const d=document.createElement('div');d.className='faner';K.appendChild(d);return d};
+ const knapp=(el,t,f,aktiv)=>{const b=document.createElement('button');b.className='opp';b.textContent=t;b.onclick=f;if(aktiv)b.style.outline='3px solid #22c55e';el.appendChild(b)};
+ const linje=(tittel,under,andel,tekst,klar,f)=>{const d=document.createElement('div');d.className='rad';d.innerHTML=`<div><b>${tittel}</b>${under}${andel===null?'':`<u><i style="width:${Math.min(100,andel*100)}%"></i></u>`}</div>`;const b=document.createElement('button');b.textContent=tekst;b.disabled=!klar;b.onclick=f;d.appendChild(b);K.appendChild(d)};
+ const tom=t=>K.insertAdjacentHTML('beforeend',`<div class="bred gode">${t}</div>`);
+ const ferdig=n=>{try{localStorage.bunad=JSON.stringify(bunad);localStorage.antall=JSON.stringify(antall)}catch(e){}info();komb(K);const c=kort(n);c.classList.add('bred');K.appendChild(c);if(c.scrollIntoView)c.scrollIntoView();lyd(()=>klang(9));konfetti()};
+ const faner=rad();['🧩 Oppskrifter','✦ Ultra','🌀 Crazy'].forEach((t,i)=>knapp(faner,t,()=>{fane=i;komb(K)},i===fane));
+ if(fane===0){
+  const ekstra=rad();knapp(ekstra,'📁 Laget',()=>komb(K,true));knapp(ekstra,'📖 Alle',()=>{fane=3;komb(K)});
+  const l=oppskrifter.filter(o=>!samling.has(o.navn)&&(samling.has(o.a)||samling.has(o.b))).sort((a,b)=>(samling.has(b.a)&&samling.has(b.b))-(samling.has(a.a)&&samling.has(a.b)));
+  l.forEach(o=>{const klar=samling.has(o.a)&&samling.has(o.b),m=n=>(samling.has(n)?'✅ ':'❌ ')+n;linje(o.navn,`${m(o.a)} + ${m(o.b)}`,null,'Kombiner',klar,()=>{gi(o.navn);ferdig(o.navn)})});
+  if(!l.length)tom('Ingen oppskrifter å vise ennå. Samle flere kort.')}
+ if(fane===3)oppskrifter.forEach(o=>linje(o.navn,`${o.a} + ${o.b}`,null,samling.has(o.navn)?'✓ Laget':'Ikke laget',false));
+ if(fane===1){tom('4 like kort blir 1 Ultra.');
+  const l=[...samling].filter(n=>(+bunad[n]||0)<5&&((antall[n]||1)>1||bunad[n])).map(n=>{const u=+bunad[n]||0,har=(antall[n]||1)-(u?1:0);return{n,u,har}}).sort((a,b)=>b.har-a.har);
+  l.forEach(({n,u,har})=>linje(n,`Ultra ${u} av 5. Like kort: ${Math.min(har,4)} av 4`,har/4,'Lag Ultra',har>=4,()=>{antall[n]=(antall[n]||1)-(u?4:3);bunad[n]=u+1;ferdig(n)}));
+  if(!l.length)tom('Du har ingen like kort ennå.')}
+ if(fane===2){tom('5 Ultra av samme kort blir 1 Ultra Crazy.');
+  const l=Object.keys(bunad).filter(n=>samling.has(n)).sort((a,b)=>bunad[b]-bunad[a]);
+  l.forEach(n=>{const u=+bunad[n];linje(n,u>=10?'Ultra Crazy':`Ultra ${u} av 5`,u>=10?1:u/5,u>=10?'✓ Laget':'Bytt 5 Ultra',u===5,()=>{bunad[n]=10;ferdig(n)})});
+  if(!l.length)tom('Lag din første Ultra under fanen Ultra.')}
+};
+</script>
+<script>
+{const spill=(noter,t=0,v=.07)=>lyd(()=>noter.forEach(([f,d,l])=>tone(f,t+d,l,'sine',v)));
+ const L={mynt:[[988,0,.09],[1319,.07,.18]],ticket:[[659,0,.1],[831,.08,.1],[988,.16,.22]],inn:[[392,0,.12],[523,.07,.12],[784,.14,.2]],ut:[[440,0,.1],[330,.08,.18]]};
+ const penge=penger;penger=(n,k=0)=>{penge(n,k);const t=k===-1?3.1:0;if(n>0)spill(L.mynt,t);if(k>0)spill(L.ticket,t+(n>0?.3:0))};
+ const stam=stamina;stamina=(d=0)=>{if(!d)return stam(0);const a=stam(0),b=stam(d);if(b>a)spill(L.inn);else if(b<a)spill(L.ut);return b};}
+</script>
+<script>
+const UI=`Laget av Martin|Made by Martin|Gjort av Martin|Gemaakt door Martin|Von Martin|Hecho por Martin|Créé par Martin
+Alle mot Alt|All vs Everything|Alla mot Allt|Allen tegen Alles|Alle gegen Alles|Todos contra Todo|Tous contre Tout
+Trykk på ett kort for å beholde det|Tap one card to keep it|Tryck på ett kort för att behålla det|Tik op een kaart om die te houden|Tippe auf eine Karte, um sie zu behalten|Toca una carta para quedártela|Touche une carte pour la garder
+Åpne en ny eske|Open a new box|Öppna en ny låda|Open een nieuwe doos|Neue Box öffnen|Abrir otra caja|Ouvrir une nouvelle boîte
+Kort i samlingen|Cards in collection|Kort i samlingen|Kaarten in verzameling|Karten in der Sammlung|Cartas en la colección|Cartes dans la collection
+Pakker åpnet|Boxes opened|Öppnade lådor|Dozen geopend|Geöffnete Boxen|Cajas abiertas|Boîtes ouvertes
+Alle kort|All cards|Alla kort|Alle kaarten|Alle Karten|Todas las cartas|Toutes les cartes
+Åpne|Open|Öppna|Openen|Öffnen|Abrir|Ouvrir
+Samling|Collection|Samling|Verzameling|Sammlung|Colección|Collection
+Kombiner|Combine|Kombinera|Combineren|Kombinieren|Combinar|Combiner
+Hjul|Wheel|Hjul|Rad|Rad|Ruleta|Roue
+Bytte|Trade|Byt|Ruilen|Tauschen|Cambiar|Échanger
+Farge|Color|Färg|Kleur|Farbe|Color|Couleur
+Butikk|Shop|Butik|Winkel|Laden|Tienda|Boutique
+Styrker|Strengths|Styrkor|Sterktes|Stärken|Fortalezas|Forces
+Sjanser|Odds|Chanser|Kansen|Chancen|Probabilidades|Chances
+Språk|Language|Språk|Taal|Sprache|Idioma|Langue
+Oppdrag|Missions|Uppdrag|Missies|Missionen|Misiones|Missions
+Flipp|Flip|Flipp|Flip|Flip|Voltear|Retourne
+Spinn|Spin|Snurra|Draai|Drehen|Girar|Tourner
+mynter|coins|mynt|munten|Münzen|monedas|pièces
+mynt|coin|mynt|munt|Münze|moneda|pièce
+tickets|tickets|biljetter|tickets|Tickets|boletos|tickets
+Vanlig|Common|Vanlig|Gewoon|Gewöhnlich|Común|Commun
+Uvanlig|Uncommon|Ovanlig|Ongewoon|Ungewöhnlich|Poco común|Peu commun
+Sjelden|Rare|Sällsynt|Zeldzaam|Selten|Rara|Rare
+Super sjelden|Super rare|Supersällsynt|Superzeldzaam|Superselten|Súper rara|Super rare
+Episk|Epic|Episk|Episch|Episch|Épica|Épique
+Heroisk|Heroic|Heroisk|Heldhaftig|Heroisch|Heroica|Héroïque
+Mytisk|Mythic|Mytisk|Mythisch|Mythisch|Mítica|Mythique
+Legendarisk|Legendary|Legendarisk|Legendarisch|Legendär|Legendaria|Légendaire
+Guddommelig|Divine|Gudomlig|Goddelijk|Göttlich|Divina|Divin
+Ustoppelig|Unstoppable|Ostoppbar|Onstuitbaar|Unaufhaltsam|Imparable|Inarrêtable
+Skade|Damage|Skada|Schade|Schaden|Daño|Dégâts
+skade|damage|skada|schade|Schaden|daño|dégâts
+Liv|Health|Liv|Leven|Leben|Vida|Vie
+Dodge|Dodge|Dodge|Ontwijken|Ausweichen|Esquiva|Esquive
+Blokk|Block|Block|Blok|Block|Bloqueo|Blocage
+Dyr|Animals|Djur|Dieren|Tiere|Animales|Animaux
+Ting|Objects|Saker|Dingen|Dinge|Objetos|Objets
+Mat|Food|Mat|Eten|Essen|Comida|Nourriture
+Personer|People|Personer|Mensen|Personen|Personas|Personnes
+Natur|Nature|Natur|Natuur|Natur|Naturaleza|Nature
+Kombinert|Combined|Kombinerad|Gecombineerd|Kombiniert|Combinada|Combiné
+Historie|History|Historia|Geschiedenis|Geschichte|Historia|Histoire
+Guder|Gods|Gudar|Goden|Götter|Dioses|Dieux
+Udødelige|Immortals|Odödliga|Onsterfelijken|Unsterbliche|Inmortales|Immortels
+Velg 3 kort.|Pick 3 cards.|Välj 3 kort.|Kies 3 kaarten.|Wähle 3 Karten.|Elige 3 cartas.|Choisis 3 cartes.
+Angrep|Attack|Attack|Aanval|Angriff|Ataque|Attaque
+Kraftslag|Power strike|Kraftslag|Krachtslag|Kraftschlag|Golpe fuerte|Coup puissant
+Forsvar og kontre|Defend and counter|Försvara och kontra|Verdedig en counter|Abwehren und kontern|Defender y contraatacar|Défendre et contrer
+Helbred|Heal|Hela|Genees|Heilen|Curar|Soigner
+Bytt kort|Switch card|Byt kort|Wissel kaart|Karte wechseln|Cambiar carta|Changer de carte
+Energi|Energy|Energi|Energie|Energie|Energía|Énergie
+Fienden|Enemy|Fienden|Vijand|Gegner|Enemigo|Ennemi
+Ny kamp|New battle|Ny match|Nieuw gevecht|Neuer Kampf|Nueva batalla|Nouveau combat
+Kjøp|Buy|Köp|Koop|Kaufen|Comprar|Acheter
+Solgt|Sold|Såld|Verkocht|Verkauft|Vendida|Vendue
+Tilbake|Back|Tillbaka|Terug|Zurück|Volver|Retour
+Spill igjen|Play again|Spela igen|Opnieuw spelen|Nochmal spielen|Jugar otra vez|Rejouer
+Hent belønning|Collect reward|Hämta belöning|Haal beloning|Belohnung holen|Recoger premio|Récupérer
+Velg kort|Choose card|Välj kort|Kies kaart|Karte wählen|Elegir carta|Choisir une carte
+Lydeffekter|Sound effects|Ljudeffekter|Geluidseffecten|Soundeffekte|Efectos de sonido|Effets sonores
+Volum|Volume|Volym|Volume|Lautstärke|Volumen|Volume
+Trommer|Drums|Trummor|Drums|Trommeln|Batería|Batterie
+Riktig!|Correct!|Rätt!|Goed!|Richtig!|¡Correcto!|Correct !`.split('\n').map(r=>r.split('|')).sort((a,b)=>b[0].length-a[0].length),ORD={};
+`Maur|Ant|Myra|Mier|Ameise|Hormiga|Fourmi
+Mus|Mouse|Mus|Muis|Maus|Ratón|Souris
+Høne|Hen|Höna|Kip|Huhn|Gallina|Poule
+Sau|Sheep|Får|Schaap|Schaf|Oveja|Mouton
+Rev|Fox|Räv|Vos|Fuchs|Zorro|Renard
+Elg|Moose|Älg|Eland|Elch|Alce|Élan
+Ulv|Wolf|Varg|Wolf|Wolf|Lobo|Loup
+Hai|Shark|Haj|Haai|Hai|Tiburón|Requin
+Drage|Dragon|Drake|Draak|Drache|Dragón|Dragon
+Katt|Cat|Katt|Kat|Katze|Gato|Chat
+Hund|Dog|Hund|Hond|Hund|Perro|Chien
+Frosk|Frog|Groda|Kikker|Frosch|Rana|Grenouille
+Løve|Lion|Lejon|Leeuw|Löwe|León|Lion
+Hval|Whale|Val|Walvis|Wal|Ballena|Baleine
+Gris|Pig|Gris|Varken|Schwein|Cerdo|Cochon
+Kanin|Rabbit|Kanin|Konijn|Kaninchen|Conejo|Lapin
+Ugle|Owl|Uggla|Uil|Eule|Búho|Hibou
+Bjørn|Bear|Björn|Beer|Bär|Oso|Ours
+Tiger|Tiger|Tiger|Tijger|Tiger|Tigre|Tigre
+Elefant|Elephant|Elefant|Olifant|Elefant|Elefante|Éléphant
+Ørn|Eagle|Örn|Arend|Adler|Águila|Aigle
+Delfin|Dolphin|Delfin|Dolfijn|Delfin|Delfín|Dauphin
+Sokk|Sock|Strumpa|Sok|Socke|Calcetín|Chaussette
+Skje|Spoon|Sked|Lepel|Löffel|Cuchara|Cuillère
+Stol|Chair|Stol|Stoel|Stuhl|Silla|Chaise
+Sykkel|Bicycle|Cykel|Fiets|Fahrrad|Bicicleta|Vélo
+Gitar|Guitar|Gitarr|Gitaar|Gitarre|Guitarra|Guitare
+Mobil|Phone|Mobil|Telefoon|Handy|Móvil|Portable
+Rakett|Rocket|Raket|Raket|Rakete|Cohete|Fusée
+Diamant|Diamond|Diamant|Diamant|Diamant|Diamante|Diamant
+Kongekrone|Crown|Kungakrona|Koningskroon|Königskrone|Corona|Couronne
+Nøkkel|Key|Nyckel|Sleutel|Schlüssel|Llave|Clé
+Hammer|Hammer|Hammare|Hamer|Hammer|Martillo|Marteau
+Blyant|Pencil|Penna|Potlood|Bleistift|Lápiz|Crayon
+Potet|Potato|Potatis|Aardappel|Kartoffel|Patata|Pomme de terre
+Gulrot|Carrot|Morot|Wortel|Karotte|Zanahoria|Carotte
+Brød|Bread|Bröd|Brood|Brot|Pan|Pain
+Vaffel|Waffle|Våffla|Wafel|Waffel|Gofre|Gaufre
+Pølse|Sausage|Korv|Worst|Wurst|Salchicha|Saucisse
+Kake|Cake|Tårta|Taart|Kuchen|Pastel|Gâteau
+Egg|Egg|Ägg|Ei|Ei|Huevo|Œuf
+Ost|Cheese|Ost|Kaas|Käse|Queso|Fromage
+Melk|Milk|Mjölk|Melk|Milch|Leche|Lait
+Eple|Apple|Äpple|Appel|Apfel|Manzana|Pomme
+Banan|Banana|Banan|Banaan|Banane|Plátano|Banane
+Is|Ice cream|Glass|IJs|Eis|Helado|Glace
+Ris|Rice|Ris|Rijst|Reis|Arroz|Riz
+Stein|Stone|Sten|Steen|Stein|Piedra|Pierre
+Løv|Leaves|Löv|Bladeren|Laub|Hojas|Feuilles
+Gran|Spruce|Gran|Spar|Fichte|Abeto|Sapin
+Blomst|Flower|Blomma|Bloem|Blume|Flor|Fleur
+Bølge|Wave|Våg|Golf|Welle|Ola|Vague
+Fjell|Mountain|Berg|Berg|Berg|Montaña|Montagne
+Vulkan|Volcano|Vulkan|Vulkaan|Vulkan|Volcán|Volcan
+Regnbue|Rainbow|Regnbåge|Regenboog|Regenbogen|Arcoíris|Arc-en-ciel
+Sola|The Sun|Solen|De zon|Die Sonne|El sol|Le soleil
+Måne|Moon|Måne|Maan|Mond|Luna|Lune
+Snø|Snow|Snö|Sneeuw|Schnee|Nieve|Neige
+Elv|River|Älv|Rivier|Fluss|Río|Rivière
+Lege|Doctor|Läkare|Dokter|Arzt|Médico|Médecin
+Kokk|Cook|Kock|Kok|Koch|Cocinero|Cuisinier
+Bonde|Farmer|Bonde|Boer|Bauer|Granjero|Fermier
+Konge|King|Kung|Koning|König|Rey|Roi
+Dronning|Queen|Drottning|Koningin|Königin|Reina|Reine`.split('\n').forEach(r=>{const c=r.split('|');ORD[c[0]]=c});
+let språk=0;try{språk=+localStorage.språk2||0}catch(e){}
+{const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),regler=UI.map(r=>[new RegExp('(?<![\\p{L}])'+esc(r[0])+'(?![\\p{L}])','gu'),r]);
+function oversett(n){
+ if(n.nodeType===1){if(!['SCRIPT','STYLE','STRONG'].includes(n.tagName)&&!n.dataset?.no)n.childNodes.forEach(oversett);return}
+ if(n.nodeType!==3)return;
+ if(n.nodeValue!==n.sist)n.orig=n.nodeValue;
+ let t=n.orig;const funn=[];
+ if(språk)regler.forEach(([re,r])=>t=t.replace(re,()=>`\u0001${funn.push(r[språk])-1}\u0001`));
+ t=t.replace(/\u0001(\d+)\u0001/g,(_,i)=>funn[i]);
+ n.sist=t;if(n.nodeValue!==t)n.nodeValue=t;
+}
+new MutationObserver(m=>m.forEach(x=>{if(x.type==='characterData')oversett(x.target);else x.addedNodes.forEach(oversett)})).observe(document.body,{subtree:true,childList:true,characterData:true});
+const før=kort;
+kort=(n,ny,base)=>{const d=før(n,ny,base),o=ORD[n],h=d.querySelector('strong');if(språk&&o&&h){h.textContent=h.textContent.replace(n,o[språk]);h.insertAdjacentHTML('beforeend',`<small data-no="1" style="display:block;font-size:.65rem;opacity:.7">${n}</small>`)}return d};
+const knapp=document.createElement('button');knapp.textContent='🌐 Språk';knapp.dataset.v='sprak';document.querySelector('nav').appendChild(knapp);
+knapp.onclick=()=>{meny('språk');const K=document.getElementById('kort');['Norsk','English','Svenska','Nederlands','Deutsch','Español','Français'].forEach((navn,i)=>{const b=document.createElement('button');b.className='opp bred';b.dataset.no=1;b.textContent=(i===språk?'✓ ':'')+navn;b.onclick=()=>{språk=i;try{localStorage.språk2=i}catch(e){}oversett(document.body);knapp.onclick()};K.appendChild(b)})};
+oversett(document.body);
+}
+</script>
+</body>
+</html>
